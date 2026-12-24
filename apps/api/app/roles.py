@@ -11,12 +11,16 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
         {
             "account.read_self",
             "providers.read",
+            "paper.read_self",
+            "paper.write_self",
         }
     ),
     Role.ADMIN: frozenset(
         {
             "account.read_self",
             "providers.read",
+            "paper.read_self",
+            "paper.write_self",
             "admin.users.read",
             "admin.users.write",
             "admin.audit.read",

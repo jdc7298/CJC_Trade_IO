@@ -17,6 +17,7 @@ from sqlalchemy import text
 from app.config import get_settings
 from app.db import Base, SessionLocal, engine, init_db
 from app.main import app
+from app.finance.strategies import seed_sample_strategy
 from app.market.store import ingest_synthetic_bars
 from app.models import User
 from app.roles import Role
@@ -32,7 +33,7 @@ def reset_database():
     try:
         db.execute(
             text(
-                "TRUNCATE research_artifacts, market_bars, instruments, audit_events, simulated_accounts, users "
+                "TRUNCATE reconciliation_breaks, reconciliation_runs, participation_days, strategy_allocations, strategy_versions, strategies, paper_fills, paper_orders, ledger_entries, ledger_transactions, ledger_accounts, paper_accounts, research_artifacts, market_bars, instruments, audit_events, simulated_accounts, users "
                 "RESTART IDENTITY CASCADE"
             )
         )
@@ -52,6 +53,7 @@ def reset_database():
             role=Role.CUSTOMER,
         )
         ingest_synthetic_bars(db)
+        seed_sample_strategy(db)
         db.commit()
     finally:
         db.close()
@@ -60,7 +62,7 @@ def reset_database():
     try:
         db.execute(
             text(
-                "TRUNCATE research_artifacts, market_bars, instruments, audit_events, simulated_accounts, users "
+                "TRUNCATE reconciliation_breaks, reconciliation_runs, participation_days, strategy_allocations, strategy_versions, strategies, paper_fills, paper_orders, ledger_entries, ledger_transactions, ledger_accounts, paper_accounts, research_artifacts, market_bars, instruments, audit_events, simulated_accounts, users "
                 "RESTART IDENTITY CASCADE"
             )
         )
