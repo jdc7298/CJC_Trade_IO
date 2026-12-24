@@ -108,3 +108,175 @@ class MarketBar(Base):
     label: Mapped[str] = mapped_column(String(160), default="SYNTHETIC — not live market data")
 
     instrument: Mapped[Instrument] = relationship(back_populates="bars")
+
+
+class PaperAccount(Base):
+    """Simulated paper account. Not a brokerage account."""
+
+    __tablename__ = "paper_accounts"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id"), unique=True, index=True
+    )
+    label: Mapped[str] = mapped_column(String(160), default="SIMULATED PAPER ACCOUNT")
+    base_currency: Mapped[str] = mapped_column(String(8), default="USD")
+    status: Mapped[str] = mapped_column(String(32), default="active")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class LedgerAccount(Base):
+    __tablename__ = "ledger_accounts"
+    __table_args__ = (UniqueConstraint("paper_account_id", "code", name="uq_ledger_account_code"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    paper_account_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("paper_accounts.id"), index=True
+    )
+    code: Mapped[str] = mapped_column(String(64))
+    currency_or_instrument: Mapped[str] = mapped_column(String(32), default="USD")
+
+
+class LedgerTransaction(Base):
+    __tablename__ = "ledger_transactions"
+    __table_args__ = (
+        UniqueConstraint("paper_account_id", "idempotency_key", name="uq_ledger_idempotency"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    paper_account_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("paper_accounts.id"), index=True
+    )
+    kind: Mapped[str] = mapped_column(String(40), index=True)
+    idempotency_key: Mapped[str] = mapped_column(String(80))
+    memo: Mapped[str] = mapped_column(Text, default="")
+    occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class LedgerEntry(Base):
+    __tablename__ = "ledger_entries"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    transaction_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("ledger_transactions.id"), index=True
+    )
+    ledger_account_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("ledger_accounts.id"), index=True
+    )
+    amount: Mapped[Decimal] = mapped_column(Numeric(18, 2))
+    direction: Mapped[str] = mapped_column(String(8))
+
+
+class PaperOrder(Base):
+    __tablename__ = "paper_orders"
+    __table_args__ = (
+        UniqueConstraint("paper_account_id", "client_order_id", name="uq_paper_client_order"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    paper_account_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("paper_accounts.id"), index=True
+    )
+    client_order_id: Mapped[str] = mapped_column(String(80))
+    symbol: Mapped[str] = mapped_column(String(16), index=True)
+    side: Mapped[str] = mapped_column(String(8))
+    quantity: Mapped[Decimal] = mapped_column(Numeric(18, 4))
+    order_type: Mapped[str] = mapped_column(String(16), default="market")
+    status: Mapped[str] = mapped_column(String(16), default="filled")
+    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class PaperFill(Base):
+    __tablename__ = "paper_fills"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    paper_order_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("paper_orders.id"), index=True
+    )
+    quantity: Mapped[Decimal] = mapped_column(Numeric(18, 4))
+    price: Mapped[Decimal] = mapped_column(Numeric(18, 6))
+    filled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    liquidity_assumption: Mapped[str] = mapped_column(String(80), default="synthetic_last_close")
+    label: Mapped[str] = mapped_column(String(160), default="SIMULATED FILL — not a live execution")
+
+
+class Strategy(Base):
+    __tablename__ = "strategies"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    name: Mapped[str] = mapped_column(String(120), unique=True)
+    description: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(32), default="draft", index=True)
+    live_eligible: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class StrategyVersion(Base):
+    __tablename__ = "strategy_versions"
+    __table_args__ = (UniqueConstraint("strategy_id", "version", name="uq_strategy_version"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    strategy_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("strategies.id"), index=True
+    )
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    rules_ref: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class StrategyAllocation(Base):
+    __tablename__ = "strategy_allocations"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id"), index=True)
+    paper_account_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("paper_accounts.id"), index=True
+    )
+    strategy_version_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("strategy_versions.id"), index=True
+    )
+    max_capital: Mapped[Decimal] = mapped_column(Numeric(18, 2))
+    risk_limit_fraction: Mapped[Decimal] = mapped_column(Numeric(8, 4), default=Decimal("0.01"))
+    status: Mapped[str] = mapped_column(String(32), default="active")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ParticipationDay(Base):
+    __tablename__ = "participation_days"
+    __table_args__ = (UniqueConstraint("allocation_id", "session_date", name="uq_participation_day"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    allocation_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("strategy_allocations.id"), index=True
+    )
+    session_date: Mapped[date] = mapped_column(Date, index=True)
+    opted_in: Mapped[bool] = mapped_column(Boolean, default=True)
+    authorized_amount: Mapped[Decimal] = mapped_column(Numeric(18, 2))
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class ReconciliationRun(Base):
+    __tablename__ = "reconciliation_runs"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    paper_account_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("paper_accounts.id"), index=True
+    )
+    scope: Mapped[str] = mapped_column(String(16), default="paper")
+    status: Mapped[str] = mapped_column(String(16), default="matched")
+    break_count: Mapped[int] = mapped_column(Integer, default=0)
+    as_of: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ReconciliationBreak(Base):
+    __tablename__ = "reconciliation_breaks"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    run_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("reconciliation_runs.id"), index=True
+    )
+    field: Mapped[str] = mapped_column(String(64))
+    internal_value: Mapped[str] = mapped_column(String(80))
+    source_value: Mapped[str] = mapped_column(String(80))
+    status: Mapped[str] = mapped_column(String(16), default="open")

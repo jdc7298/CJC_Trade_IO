@@ -4,6 +4,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
+from app.finance.ledger import ensure_paper_account, sync_simulated_snapshot
+from app.finance.strategies import seed_sample_strategy
 from app.models import SimulatedAccount, User
 from app.roles import Role
 from app.security import hash_password
@@ -30,6 +32,9 @@ def ensure_user(
         db.flush()
     if user.simulated_account is None:
         db.add(SimulatedAccount(user_id=user.id, cash_usd=Decimal("100000.00")))
+        db.flush()
+    paper = ensure_paper_account(db, user)
+    sync_simulated_snapshot(db, user, paper)
     return user
 
 
@@ -49,4 +54,5 @@ def seed_development_users(db: Session) -> None:
         display_name="Local User",
         role=Role.CUSTOMER,
     )
+    seed_sample_strategy(db)
     db.commit()

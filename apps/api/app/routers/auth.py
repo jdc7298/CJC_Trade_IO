@@ -56,6 +56,12 @@ def register(payload: RegisterRequest, response: Response, db: Session = Depends
     db.add(user)
     db.flush()
     db.add(SimulatedAccount(user_id=user.id))
+    db.flush()
+    db.refresh(user)
+    from app.finance.ledger import ensure_paper_account, sync_simulated_snapshot
+
+    paper = ensure_paper_account(db, user)
+    sync_simulated_snapshot(db, user, paper)
     record_audit(db, "auth.register", f"Registered {user.email}", user.id)
     db.commit()
     db.refresh(user)

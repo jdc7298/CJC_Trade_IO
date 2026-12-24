@@ -19,7 +19,11 @@ def my_account(
 ) -> AccountOverview:
     settings = get_settings()
     provider = get_brokerage_provider()
-    simulated_cash = user.simulated_account.cash_usd if user.simulated_account else None
+    from app.finance.ledger import ensure_paper_account, sync_simulated_snapshot
+
+    paper = ensure_paper_account(db, user)
+    simulated_cash = sync_simulated_snapshot(db, user, paper)
+    db.commit()
     balance = provider.get_balance(user.id, simulated_cash)
     try:
         assert_not_presented_as_brokerage(balance)
