@@ -90,7 +90,7 @@ These service boundaries are the intended design. They may start as modules in f
 | Billing | Stripe | Proposed, subject to approval |
 | Source control | GitHub | Proposed; repository already exists on GitHub |
 | Packaging | Docker | Proposed |
-| CI | GitHub Actions | Proposed |
+| CI | GitHub Actions | In use for `api-tests` and `web-lint` |
 | Cloud | AWS or alternative | Proposed |
 | Errors | Sentry | Proposed |
 | Bank connectivity | Plaid | Proposed evaluation |

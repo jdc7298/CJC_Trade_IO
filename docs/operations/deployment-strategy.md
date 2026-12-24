@@ -2,31 +2,38 @@
 
 ## Status
 
-No application is deployed by this documentation change. Production financial services stay undeployed until approval.
+The local simulated application exists in this repository. Nothing in this document deploys it. Production financial services stay undeployed until approval.
 
 ## Environments
 
+Development, staging, and production stay separate. They do not share databases, secrets, or hostnames.
+
 | Environment | Deploy trigger | Data | Live flags |
 |---|---|---|---|
-| Local | Developer | Mock | Off |
-| Development | Merge to main or manual, once CI exists | Mock or licensed development data | Off |
+| Local | Developer or coding tool | Mock or synthetic labeled data | Off |
+| Development | Shared non-production integration, once a host is approved | Mock or licensed development data | Off |
 | Staging | Release candidate | Simulated | Off |
 | Production | Explicit approval | Simulated until live gates open | Off until Chris and required reviews approve |
 
-## Proposed delivery path
+Coding tools may run the local environment. They must not deploy staging or production unless Chris explicitly asks.
+
+## Delivery path
 
 - GitHub for source control
-- GitHub Actions for CI (**proposed**)
+- GitHub Actions for CI: `api-tests` and `web-lint` now run on pull requests and on pushes to `main`
 - Docker images (**proposed**)
 - AWS or alternative (**proposed**)
 - Sentry for errors (**proposed**)
 
 None of these paid services are authorized for purchase by this document.
 
+Shared branch, review, and credential rules are in [collaboration.md](collaboration.md).
+
 ## Release rules
 
 - Pull request required
-- CI tests required once they exist
+- CI tests required: `api-tests` and `web-lint`
+- `main` should be protected so those checks and a review are enforced; see [collaboration.md](collaboration.md)
 - Database migrations reviewed with the schema document
 - Feature flags for live brokerage, deposits, withdrawals, execution, and automation remain off
 - Secrets injected by the environment, never baked into images

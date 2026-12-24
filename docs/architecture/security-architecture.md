@@ -83,6 +83,14 @@ News, social, documents, and AI output are untrusted. See [threat-model.md](thre
 
 Development, staging, and production credentials are separate. Live brokerage credentials, if later issued, exist only in the approved environment and are unused while flags are off.
 
+## Repository credential rules
+
+- Do not commit `.env`, tokens, private keys, or vendor secrets.
+- `.env.example` is for local development defaults only.
+- Coding tools must not paste secrets into pull requests, issues, screenshots, or chat.
+- GitHub secret scanning and push protection stay enabled.
+- Shared collaboration rules are in [../operations/collaboration.md](../operations/collaboration.md).
+
 ## Current prohibition
 
 This architecture is a design requirement. It is not authorization to deploy production financial services.
