@@ -1,20 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { AccountOverview, api, MarketQuote, ProviderStatus } from "@/lib/api";
+import { AccountOverview, api, MarketQuote, PaperActivity, PortfolioView } from "@/lib/api";
+import { formatChicagoTime } from "@/lib/format";
 
 export default function DashboardPage() {
   const [account, setAccount] = useState<AccountOverview | null>(null);
-  const [providers, setProviders] = useState<ProviderStatus[]>([]);
+  const [portfolio, setPortfolio] = useState<PortfolioView | null>(null);
+  const [activity, setActivity] = useState<PaperActivity | null>(null);
   const [quote, setQuote] = useState<MarketQuote | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([api.account(), api.providers(), api.quote("SPY")])
-      .then(([accountValue, providerValue, quoteValue]) => {
+    Promise.all([api.account(), api.portfolio(), api.paperActivity(), api.quote("SPY")])
+      .then(([accountValue, portfolioValue, activityValue, quoteValue]) => {
         setAccount(accountValue);
-        setProviders(providerValue);
+        setPortfolio(portfolioValue);
+        setActivity(activityValue);
         setQuote(quoteValue);
       })
       .catch((err: Error) => setError(err.message));
@@ -26,8 +30,8 @@ export default function DashboardPage() {
         <div>
           <h2 className="text-2xl font-semibold">Dashboard</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            This screen shows local account status and labeled sample market data. Nothing here is a
-            live brokerage balance or a live market quote.
+            Tester view of labeled paper balances and synthetic sample prices. This is not live
+            trading and not real money.
           </p>
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
@@ -45,11 +49,36 @@ export default function DashboardPage() {
               <div>Brokerage connected: {account.brokerage_connected ? "yes" : "no"}</div>
               <div>Live trading: {account.live_trading_enabled ? "enabled" : "disabled"}</div>
             </dl>
+            {portfolio ? (
+              <p className="mt-3 text-sm text-[var(--muted)]">
+                {portfolio.label}: simulated cash {portfolio.cash_usd} · equity {portfolio.equity}
+              </p>
+            ) : null}
           </section>
         ) : null}
+        <section className="grid gap-4 md:grid-cols-3">
+          <Link className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5" href="/daily">
+            <h3 className="font-semibold">Daily opt-in</h3>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Voluntary simulated participation. Capital stays in the paper account.
+            </p>
+          </Link>
+          <Link className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5" href="/account">
+            <h3 className="font-semibold">History</h3>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Simulated deposits, withdrawals, and paper activity.
+            </p>
+          </Link>
+          <Link className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5" href="/paper">
+            <h3 className="font-semibold">Paper trading</h3>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Paper orders fill at synthetic marks. They are not live orders.
+            </p>
+          </Link>
+        </section>
         {quote ? (
           <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
-            <h3 className="font-semibold">Market data</h3>
+            <h3 className="font-semibold">Sample market data</h3>
             <p className="mt-2 text-sm text-[var(--warn)]">{quote.label}</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
               {quote.symbol}: {quote.last ?? "no price"} · live={String(quote.is_live_market_data)}
@@ -57,18 +86,19 @@ export default function DashboardPage() {
             </p>
           </section>
         ) : null}
-        <section className="grid gap-4 md:grid-cols-3">
-          {providers.map((provider) => (
-            <article
-              className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5"
-              key={provider.name}
-            >
-              <h3 className="font-semibold capitalize">{provider.name.replace("_", " ")}</h3>
-              <p className="mt-2 text-sm text-[var(--warn)]">{provider.label}</p>
-              <p className="mt-2 text-sm text-[var(--muted)]">{provider.detail}</p>
-            </article>
-          ))}
-        </section>
+        {activity ? (
+          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
+            <h3 className="font-semibold">Recent simulated history</h3>
+            <p className="mt-2 text-sm text-[var(--warn)]">{activity.label}</p>
+            <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
+              {activity.items.slice(0, 8).map((item) => (
+                <li key={item.id}>
+                  {formatChicagoTime(item.recorded_at)}: {item.kind} · {item.memo}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </AppShell>
   );

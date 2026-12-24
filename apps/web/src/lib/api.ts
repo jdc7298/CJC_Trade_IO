@@ -105,6 +105,45 @@ export const api = {
   staffRisk: () => request<StaffRisk>("/staff/risk"),
   staffPerformance: () => request<StaffPerformance>("/staff/performance"),
   staffAudit: () => request<AuditEvent[]>("/staff/audit"),
+  marketOverview: () => request<MarketOverview>("/market/overview"),
+  bars: (symbol: string) => request<MarketBar[]>(`/market/instruments/${encodeURIComponent(symbol)}/bars?limit=120`),
+  indicators: (symbol: string) =>
+    request<IndicatorSnapshot>(`/market/instruments/${encodeURIComponent(symbol)}/indicators`),
+  analysis: (symbol: string) => request<TechnicalAnalysis>(`/intelligence/analysis/${encodeURIComponent(symbol)}`),
+  paperAccount: () => request<PaperAccount>("/paper/account"),
+  paperDeposit: (amount: string, idempotencyKey: string) =>
+    request<PaperMoneyResult>("/paper/deposits", {
+      method: "POST",
+      headers: { "Idempotency-Key": idempotencyKey },
+      body: JSON.stringify({ amount }),
+    }),
+  paperWithdraw: (amount: string, idempotencyKey: string) =>
+    request<PaperMoneyResult>("/paper/withdrawals", {
+      method: "POST",
+      headers: { "Idempotency-Key": idempotencyKey },
+      body: JSON.stringify({ amount }),
+    }),
+  paperActivity: () => request<PaperActivity>("/paper/activity"),
+  paperOrder: (body: { client_order_id: string; symbol: string; side: string; quantity: string }) =>
+    request<PaperOrderResult>("/paper/orders", { method: "POST", body: JSON.stringify(body) }),
+  portfolio: () => request<PortfolioView>("/portfolio"),
+  strategies: () => request<PaperStrategy[]>("/strategies"),
+  allocations: () => request<AllocationView[]>("/allocations"),
+  allocate: (body: { strategy_version_id: string; max_capital: string; risk_limit_fraction: string }) =>
+    request<AllocationView>("/allocations", { method: "POST", body: JSON.stringify(body) }),
+  participation: (sessionDate: string) =>
+    request<ParticipationStatus>(`/participation/${sessionDate}`),
+  optIn: (sessionDate: string, body: { allocation_id: string; authorized_amount: string }) =>
+    request<ParticipationView>(`/participation/${sessionDate}/opt-in`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  cancelOptIn: (sessionDate: string, body: { allocation_id: string; authorized_amount: string }) =>
+    request<ParticipationView>(`/participation/${sessionDate}/cancel`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  reconcile: () => request<ReconciliationView>("/paper/reconciliation", { method: "POST" }),
 };
 
 export type StaffStrategy = {
@@ -136,4 +175,130 @@ export type AuditEvent = {
   action: string;
   detail: string;
   created_at: string;
+};
+
+export type MarketOverview = {
+  label: string;
+  is_live_market_data: boolean;
+  instruments: Array<{
+    symbol: string;
+    name: string;
+    asset_class: string;
+    quote: MarketQuote;
+  }>;
+};
+
+export type MarketBar = {
+  session_date: string;
+  open: string;
+  high: string;
+  low: string;
+  close: string;
+  volume: number;
+  label: string;
+  is_mock: boolean;
+};
+
+export type IndicatorSnapshot = {
+  symbol: string;
+  label: string;
+  sma_20: string | null;
+  sma_50: string | null;
+  rsi_14: string | null;
+  macd: string | null;
+  available: boolean;
+};
+
+export type TechnicalAnalysis = {
+  symbol: string;
+  label: string;
+  last_close: string | null;
+  trend: string;
+  rsi_state: string;
+  disclaimer: string;
+};
+
+export type PaperAccount = {
+  label: string;
+  balance: AccountBalance;
+  live_trading_enabled: boolean;
+};
+
+export type PaperMoneyResult = {
+  label: string;
+  cash_usd: string;
+  kind: string;
+};
+
+export type PaperActivity = {
+  label: string;
+  items: Array<{ id: string; kind: string; memo: string; recorded_at: string }>;
+};
+
+export type PaperOrderResult = {
+  id: string;
+  symbol: string;
+  side: string;
+  quantity: string;
+  fill_price: string | null;
+  label: string;
+};
+
+export type PortfolioView = {
+  label: string;
+  cash_usd: string;
+  equity: string;
+  unrealized_pnl: string;
+  realized_pnl: string;
+  positions: Array<{
+    symbol: string;
+    quantity: string;
+    avg_price: string;
+    mark: string | null;
+    unrealized_pnl: string | null;
+    mark_label: string;
+  }>;
+};
+
+export type PaperStrategy = {
+  id: string;
+  name: string;
+  description: string;
+  version_id: string | null;
+  label: string;
+  disclaimer: string;
+};
+
+export type AllocationView = {
+  id: string;
+  max_capital: string;
+  status: string;
+  label: string;
+  strategy_version_id?: string;
+};
+
+export type ParticipationView = {
+  opted_in: boolean;
+  authorized_amount?: string;
+  label: string;
+};
+
+export type ParticipationStatus = {
+  session_date: string;
+  label: string;
+  live_trading_enabled: boolean;
+  items: Array<{
+    allocation_id: string;
+    session_date: string;
+    opted_in: boolean;
+    authorized_amount: string | null;
+    label: string;
+  }>;
+};
+
+export type ReconciliationView = {
+  status: string;
+  break_count: number;
+  ledger_cash: string;
+  label: string;
 };

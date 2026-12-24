@@ -85,6 +85,7 @@ Decision labels used throughout:
 | [planning/backlog.md](planning/backlog.md) | Prioritized backlog |
 | [planning/mvp-acceptance-criteria.md](planning/mvp-acceptance-criteria.md) | Acceptance criteria for the foundational MVP |
 | [planning/progress-tracker.md](planning/progress-tracker.md) | Documentation and phase progress |
+| [planning/mobile-next.md](planning/mobile-next.md) | Expo mobile foundation deferred to the next increment |
 | [planning/assumptions.md](planning/assumptions.md) | Working assumptions |
 | [planning/open-questions.md](planning/open-questions.md) | Unresolved decisions and items that need Chris's approval |
 
