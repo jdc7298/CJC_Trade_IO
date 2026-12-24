@@ -24,6 +24,9 @@ ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
             "admin.users.read",
             "admin.users.write",
             "admin.audit.read",
+            "staff.strategies.write",
+            "staff.risk.read",
+            "staff.participation.read",
         }
     ),
 }

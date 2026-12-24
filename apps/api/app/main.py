@@ -7,7 +7,7 @@ from app.config import get_settings
 from app.db import SessionLocal, init_db
 from app.market.store import ingest_synthetic_bars
 from app.finance.strategies import seed_sample_strategy
-from app.routers import accounts, admin, auth, health, intelligence, market, paper, providers
+from app.routers import accounts, admin, auth, health, intelligence, market, paper, providers, staff
 from app.seed import seed_development_users
 
 
@@ -49,6 +49,7 @@ def create_app() -> FastAPI:
     app.include_router(market.router)
     app.include_router(intelligence.router)
     app.include_router(paper.router)
+    app.include_router(staff.router)
     app.include_router(admin.router)
     return app
 
