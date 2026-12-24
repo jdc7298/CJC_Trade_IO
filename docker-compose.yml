@@ -1,0 +1,21 @@
+# Optional local PostgreSQL. No paid account is required.
+# Native PostgreSQL also works; see README.md.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cjc
+      POSTGRES_PASSWORD: cjc_local_dev
+      POSTGRES_DB: cjc_trade
+    ports:
+      - "5432:5432"
+    volumes:
+      - cjc_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cjc -d cjc_trade"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cjc_pg_data:
