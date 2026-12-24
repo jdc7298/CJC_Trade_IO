@@ -1,14 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { api } from "@/lib/api";
-
-function isLocalDevelopmentHost(hostname: string) {
-  return hostname === "localhost" || hostname === "127.0.0.1";
-}
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,13 +12,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [showLocalCredentials, setShowLocalCredentials] = useState(false);
-
-  useEffect(() => {
-    setShowLocalCredentials(
-      process.env.NODE_ENV === "development" && isLocalDevelopmentHost(window.location.hostname),
-    );
-  }, []);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -45,17 +34,9 @@ export default function LoginPage() {
         <p className="mt-2 text-sm text-[var(--warn)]">
           Tester login for a simulated platform. This is not live trading and not real money.
         </p>
-        {showLocalCredentials ? (
-          <p className="mt-2 text-sm text-[var(--muted)] wrap-text">
-            Local development accounts only. Seeded tester: user@cjc.local / UserDev123!. Staff:
-            admin@cjc.local / AdminDev123!.
-          </p>
-        ) : (
-          <p className="mt-2 text-sm text-[var(--muted)]">
-            Use the tester account provided for this simulated environment. Passwords are not shown
-            on this screen.
-          </p>
-        )}
+        <p className="mt-2 text-sm text-[var(--muted)]">
+          Create an account to use this simulated tester. Passwords are not shown on this screen.
+        </p>
         <form className="mt-6 space-y-4" onSubmit={onSubmit}>
           <label className="block text-sm">
             Email

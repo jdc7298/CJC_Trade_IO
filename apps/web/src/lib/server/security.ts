@@ -1,11 +1,12 @@
 import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
 import { getConfig } from "./config";
+import { getSessionSecret } from "./session-secret";
 
 export const COOKIE_NAME = "cjc_session";
 
-function secretKey(): Uint8Array {
-  return new TextEncoder().encode(getConfig().jwtSecret);
+async function secretKey(): Promise<Uint8Array> {
+  return new TextEncoder().encode(await getSessionSecret());
 }
 
 export function hashPassword(password: string): string {
@@ -27,11 +28,11 @@ export async function createAccessToken(userId: string, role: string): Promise<s
     .setSubject(userId)
     .setIssuedAt()
     .setExpirationTime(`${settings.jwtExpireMinutes}m`)
-    .sign(secretKey());
+    .sign(await secretKey());
 }
 
 export async function decodeAccessToken(token: string): Promise<{ sub: string; role: string }> {
-  const { payload } = await jwtVerify(token, secretKey(), { algorithms: ["HS256"] });
+  const { payload } = await jwtVerify(token, await secretKey(), { algorithms: ["HS256"] });
   if (!payload.sub || typeof payload.role !== "string") {
     throw new Error("Invalid session");
   }

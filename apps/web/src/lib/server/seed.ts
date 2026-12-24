@@ -1,4 +1,4 @@
-import { getConfig } from "./config";
+import { getConfig, localSeedAccountsConfigured } from "./config";
 import { query } from "./db";
 import { ensurePaperAccount, seedSampleStrategy, syncSimulatedSnapshot, type UserRow } from "./finance";
 import { ingestSyntheticBars } from "./market";
@@ -24,17 +24,17 @@ async function ensureUser(email: string, password: string, displayName: string, 
   return user;
 }
 
-export async function seedSimulatedTesterData(): Promise<void> {
+export async function seedLocalAccounts(): Promise<void> {
   const settings = getConfig();
-  if (!settings.seedOnStartup) {
-    await ingestSyntheticBars();
-    await seedSampleStrategy();
+  if (!localSeedAccountsConfigured(settings)) {
     return;
   }
   await ensureUser(settings.seedAdminEmail, settings.seedAdminPassword, "Local Admin", "admin");
   await ensureUser(settings.seedUserEmail, settings.seedUserPassword, "Local User", "customer");
+}
+
+export async function seedSimulatedTesterData(): Promise<void> {
+  await seedLocalAccounts();
   await ingestSyntheticBars();
   await seedSampleStrategy();
 }
-
-export { ensureUser };
