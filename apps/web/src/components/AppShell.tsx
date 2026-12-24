@@ -22,7 +22,7 @@ const STAFF_LINKS = [
 
 function navClass(active: boolean) {
   return `inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm ${
-    active ? "bg-[#1a2740] text-[var(--accent)]" : "text-[var(--foreground)]"
+    active ? "bg-[var(--accent-soft)] text-[var(--accent)]" : "text-[var(--foreground)]"
   }`;
 }
 
@@ -69,7 +69,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <header className="border-b border-[var(--line)] bg-[var(--card)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <div className="min-w-0">
-            <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">CJC Trade IO</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-[var(--gold)]">CJC Trade IO</p>
             <h1 className="truncate text-base font-semibold sm:text-lg">Simulated tester platform</h1>
           </div>
           <button

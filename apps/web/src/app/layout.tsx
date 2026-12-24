@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <div className="border-b border-[var(--line)] bg-[#1a1408] px-4 py-2 text-center text-sm leading-5 text-[var(--warn)]">
+        <div className="border-b border-[var(--gold)] bg-[var(--gold-soft)] px-4 py-2 text-center text-sm leading-5 text-[var(--gold)]">
           Tester environment. This is not live trading and not real money. Paper balances and sample
           prices are labeled. Live brokerage, deposits, and live orders are disabled.
         </div>
