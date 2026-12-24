@@ -69,61 +69,61 @@ export default function StaffPage() {
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
         {risk ? (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
-            <p className="text-sm text-[var(--warn)]">{risk.label}</p>
-            <p className="mt-2 text-sm text-[var(--muted)]">
+          <section className="card">
+            <p className="text-sm text-[var(--warn)] wrap-text">{risk.label}</p>
+            <p className="mt-2 text-sm text-[var(--muted)] wrap-text">
               Allocations: {risk.allocation_count} · simulated capital {risk.allocated_simulated_capital} ·
               live trading {risk.live_trading_enabled ? "enabled" : "disabled"}
             </p>
           </section>
         ) : null}
         {performance ? (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
-            <p className="text-sm text-[var(--warn)]">{performance.label}</p>
-            <p className="mt-2 text-sm text-[var(--muted)]">
+          <section className="card">
+            <p className="text-sm text-[var(--warn)] wrap-text">{performance.label}</p>
+            <p className="mt-2 text-sm text-[var(--muted)] wrap-text">
               Paper orders {performance.paper_orders} · paper fills {performance.paper_fills} · live
               results unavailable
             </p>
           </section>
         ) : null}
-        <form className="flex gap-3" onSubmit={onDraft}>
+        <form className="flex flex-col gap-3 sm:flex-row" onSubmit={onDraft}>
           <input
-            className="flex-1 rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+            className="field flex-1"
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
-          <button className="rounded bg-[var(--accent)] px-4 py-2 font-medium text-[#06221f]" type="submit">
+          <button className="btn btn-primary w-full whitespace-nowrap sm:w-auto" type="submit">
             Draft strategy
           </button>
         </form>
         <div className="space-y-3">
           {strategies.map((strategy) => (
-            <article className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-4" key={strategy.id}>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="font-semibold">{strategy.name}</h3>
+            <article className="card" key={strategy.id}>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <h3 className="font-semibold wrap-text">{strategy.name}</h3>
                   <p className="text-sm text-[var(--muted)]">
                     {strategy.status} · live eligible: no
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2 text-sm">
                   {strategy.status === "draft" ? (
-                    <button className="rounded border border-[var(--line)] px-2 py-1" onClick={() => transition(strategy.id, "submit")} type="button">
+                    <button className="btn btn-secondary" onClick={() => transition(strategy.id, "submit")} type="button">
                       Submit review
                     </button>
                   ) : null}
                   {strategy.status === "in_validation" ? (
-                    <button className="rounded border border-[var(--line)] px-2 py-1" onClick={() => transition(strategy.id, "approve")} type="button">
+                    <button className="btn btn-secondary" onClick={() => transition(strategy.id, "approve")} type="button">
                       Approve
                     </button>
                   ) : null}
                   {strategy.status === "approved" ? (
-                    <button className="rounded border border-[var(--line)] px-2 py-1" onClick={() => transition(strategy.id, "publish")} type="button">
+                    <button className="btn btn-secondary" onClick={() => transition(strategy.id, "publish")} type="button">
                       Publish paper
                     </button>
                   ) : null}
                   {strategy.status === "paper_eligible" ? (
-                    <button className="rounded border border-[var(--line)] px-2 py-1" onClick={() => transition(strategy.id, "suspend")} type="button">
+                    <button className="btn btn-secondary" onClick={() => transition(strategy.id, "suspend")} type="button">
                       Suspend
                     </button>
                   ) : null}
@@ -132,11 +132,11 @@ export default function StaffPage() {
             </article>
           ))}
         </div>
-        <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
+        <section className="card">
           <h3 className="font-semibold">Audit</h3>
           <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
             {audit.slice(0, 12).map((event) => (
-              <li key={event.id}>
+              <li className="wrap-text" key={event.id}>
                 {event.action}: {event.detail}
               </li>
             ))}

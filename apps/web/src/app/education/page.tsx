@@ -11,7 +11,7 @@ export default function EducationPage() {
           Education content is a placeholder in this simulated build. Lessons will explain paper
           trading, risk, and labeled sample data. Nothing here promises returns.
         </p>
-        <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5 text-sm text-[var(--muted)]">
+        <section className="card text-sm text-[var(--muted)]">
           Coming next: beginner explainers for simulated balances, daily opt-in, and why paper
           results are not live performance.
         </section>

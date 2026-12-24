@@ -41,12 +41,12 @@ export default function ResearchPage() {
           </p>
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
-        {overview ? <p className="text-sm text-[var(--warn)]">{overview.label}</p> : null}
+        {overview ? <p className="text-sm text-[var(--warn)] wrap-text">{overview.label}</p> : null}
         <div className="flex flex-wrap gap-2">
           {overview?.instruments.map((instrument) => (
             <button
-              className={`rounded border px-3 py-1 text-sm ${
-                symbol === instrument.symbol ? "border-[var(--accent)]" : "border-[var(--line)]"
+              className={`btn text-sm ${
+                symbol === instrument.symbol ? "border border-[var(--accent)]" : "btn-secondary"
               }`}
               key={instrument.symbol}
               onClick={() => setSymbol(instrument.symbol)}
@@ -57,17 +57,17 @@ export default function ResearchPage() {
           ))}
         </div>
         {analysis ? (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
+          <section className="card">
             <h3 className="font-semibold">{analysis.symbol} technical summary</h3>
-            <p className="mt-2 text-sm text-[var(--warn)]">{analysis.label}</p>
-            <p className="mt-2 text-sm text-[var(--muted)]">
+            <p className="mt-2 text-sm text-[var(--warn)] wrap-text">{analysis.label}</p>
+            <p className="mt-2 text-sm text-[var(--muted)] wrap-text">
               Last synthetic close {analysis.last_close} · trend {analysis.trend} · RSI {analysis.rsi_state}
             </p>
             <p className="mt-2 text-sm text-[var(--muted)]">{analysis.disclaimer}</p>
           </section>
         ) : null}
         {indicators ? (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
+          <section className="card">
             <h3 className="font-semibold">Indicators</h3>
             <dl className="mt-3 grid gap-2 text-sm text-[var(--muted)] sm:grid-cols-2">
               <div>SMA 20: {indicators.sma_20 ?? "unavailable"}</div>

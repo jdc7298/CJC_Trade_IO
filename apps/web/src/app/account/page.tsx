@@ -69,40 +69,41 @@ export default function AccountPage() {
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
         {message ? <p className="text-[var(--accent)]">{message}</p> : null}
         {account ? (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
-            <p className="text-sm text-[var(--warn)]">{account.balance.label}</p>
-            <p className="mt-3 text-3xl font-semibold">{account.balance.cash_usd} USD</p>
+          <section className="card">
+            <p className="text-sm text-[var(--warn)] wrap-text">{account.balance.label}</p>
+            <p className="mt-3 text-3xl font-semibold wrap-text">{account.balance.cash_usd} USD</p>
           </section>
         ) : null}
-        <form className="flex flex-wrap gap-3" onSubmit={onDeposit}>
+        <form className="grid gap-3 sm:grid-cols-2" onSubmit={onDeposit}>
           <input
-            className="rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+            className="field sm:col-span-2 lg:col-span-1"
+            inputMode="decimal"
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
           />
-          <button className="rounded border border-[var(--line)] px-4 py-2" type="submit">
+          <button className="btn btn-secondary w-full" type="submit">
             Simulated deposit
           </button>
-          <button className="rounded bg-[var(--accent)] px-4 py-2 font-medium text-[#06221f]" onClick={onWithdraw} type="button">
+          <button className="btn btn-primary w-full" onClick={onWithdraw} type="button">
             Request simulated withdrawal
           </button>
-          <button className="rounded border border-[var(--line)] px-4 py-2" onClick={onReconcile} type="button">
+          <button className="btn btn-secondary w-full" onClick={onReconcile} type="button">
             Reconcile paper ledger
           </button>
         </form>
         {recon ? (
-          <p className="text-sm text-[var(--warn)]">
+          <p className="text-sm text-[var(--warn)] wrap-text">
             {recon.label}: {recon.status}, breaks {recon.break_count}, ledger cash {recon.ledger_cash}
           </p>
         ) : null}
         {activity ? (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
+          <section className="card">
             <h3 className="font-semibold">Simulated history</h3>
-            <p className="mt-2 text-sm text-[var(--warn)]">{activity.label}</p>
+            <p className="mt-2 text-sm text-[var(--warn)] wrap-text">{activity.label}</p>
             <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
               {activity.items.length === 0 ? <li>No simulated activity yet.</li> : null}
               {activity.items.map((item) => (
-                <li key={item.id}>
+                <li className="wrap-text" key={item.id}>
                   {formatChicagoTime(item.recorded_at)}: {item.kind} · {item.memo}
                 </li>
               ))}

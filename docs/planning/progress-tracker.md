@@ -13,7 +13,7 @@ Last updated: 2026-12-24.
 | 3. Proprietary intelligence engine | In progress | Deterministic analysis and risk math are on `main`. AI stays unavailable unless the local mock is enabled. Grounding rejects invented figures. |
 | 4. Simulated financial infrastructure | In progress | Paper accounts, labeled simulated deposits and withdrawals, ledger, allocations, daily opt-in, portfolio, and reconciliation are on `main`. |
 | 5. Internal command center | In progress | Staff strategy lifecycle, paper performance, risk, and audit views are on `main`. Staff cannot move customer money or place live orders. Scanner and backtesting records remain later. |
-| 6. Customer web and mobile platform | In progress | Tester-ready simulated web is on `main`: login, labeled paper balances, daily opt-in, history, and disclosures that this is not live trading and not real money. Expo is documented as next. A separate increment owns mobile layout work. |
+| 6. Customer web and mobile platform | In progress | Tester-ready simulated web is on `main`: login, labeled paper balances, daily opt-in, history, and disclosures that this is not live trading and not real money. This increment adds phone and tablet layouts. Expo is documented as next. |
 | 7. Private beta and validation | Not started | Gated |
 | 8. Authorized commercial services | Not started | Gated |
 

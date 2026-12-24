@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   description: "Simulated tester environment. Paper balances are labeled. This is not live trading and not real money.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -25,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <div className="border-b border-[var(--line)] bg-[#1a1408] px-4 py-2 text-center text-sm text-[var(--warn)]">
+        <div className="border-b border-[var(--line)] bg-[#1a1408] px-4 py-2 text-center text-sm leading-5 text-[var(--warn)]">
           Tester environment. This is not live trading and not real money. Paper balances and sample
           prices are labeled. Live brokerage, deposits, and live orders are disabled.
         </div>

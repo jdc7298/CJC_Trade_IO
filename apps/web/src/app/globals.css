@@ -18,6 +18,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html,
+body {
+  max-width: 100%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -26,4 +31,61 @@ body {
 
 a {
   color: inherit;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+.field {
+  margin-top: 0.25rem;
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--line);
+  background: #0b1220;
+  padding: 0.5rem 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #06221f;
+}
+
+.btn-secondary {
+  border: 1px solid var(--line);
+}
+
+.card {
+  min-width: 0;
+  overflow: visible;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 1.25rem;
+}
+
+.wrap-text {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
