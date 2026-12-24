@@ -97,4 +97,43 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(body),
     }),
+  staffStrategies: () => request<StaffStrategy[]>("/staff/strategies"),
+  staffCreateDraft: (body: { name: string; description: string; rules_ref: string }) =>
+    request<StaffStrategy>("/staff/strategies", { method: "POST", body: JSON.stringify(body) }),
+  staffTransition: (id: string, action: "submit" | "approve" | "publish" | "suspend") =>
+    request<StaffStrategy>(`/staff/strategies/${id}/${action}`, { method: "POST" }),
+  staffRisk: () => request<StaffRisk>("/staff/risk"),
+  staffPerformance: () => request<StaffPerformance>("/staff/performance"),
+  staffAudit: () => request<AuditEvent[]>("/staff/audit"),
+};
+
+export type StaffStrategy = {
+  id: string;
+  name: string;
+  status: string;
+  live_eligible: boolean;
+  label: string;
+  description?: string;
+};
+
+export type StaffRisk = {
+  label: string;
+  allocation_count: number;
+  allocated_simulated_capital: string;
+  live_trading_enabled: boolean;
+};
+
+export type StaffPerformance = {
+  label: string;
+  paper_orders: number;
+  paper_fills: number;
+  live_results: null;
+};
+
+export type AuditEvent = {
+  id: string;
+  actor_user_id: string | null;
+  action: string;
+  detail: string;
+  created_at: string;
 };

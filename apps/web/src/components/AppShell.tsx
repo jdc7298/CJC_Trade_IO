@@ -43,9 +43,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                   Dashboard
                 </Link>
                 {user.role === "admin" ? (
-                  <Link className={pathname === "/admin" ? "text-[var(--accent)]" : ""} href="/admin">
-                    Admin
-                  </Link>
+                  <>
+                    <Link className={pathname === "/staff" ? "text-[var(--accent)]" : ""} href="/staff">
+                      Staff
+                    </Link>
+                    <Link className={pathname === "/admin" ? "text-[var(--accent)]" : ""} href="/admin">
+                      Admin
+                    </Link>
+                  </>
                 ) : null}
                 <span className="text-[var(--muted)]">
                   {user.display_name} · {user.role}

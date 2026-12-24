@@ -10,7 +10,7 @@ Last updated: 2026-12-24.
 | 2. Financial data infrastructure | In progress | Synthetic labeled sample data, validation, storage, and basic indicators. No paid market-data contract. |
 | 3. Proprietary intelligence engine | In progress | Deterministic analysis and risk math; AI unavailable unless local mock; grounding rejects invented figures |
 | 4. Simulated financial infrastructure | In progress | Paper accounts, labeled simulated deposits/withdrawals, ledger, allocations, daily opt-in, portfolio, reconciliation |
-| 5. Internal command center | Not started | Architecture documented |
+| 5. Internal command center | In progress | Staff strategy lifecycle, paper performance, risk and audit views; staff cannot move customer money or place live orders |
 | 6. Customer web and mobile platform | Not started | Requirements documented |
 | 7. Private beta and validation | Not started | Gated |
 | 8. Authorized commercial services | Not started | Gated |
