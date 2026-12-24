@@ -8,21 +8,47 @@ Every tool must also follow [`../../AGENTS.md`](../../AGENTS.md).
 
 ## Current GitHub state
 
-Checked 2026-12-24:
+Checked 2026-12-24, after the merge of pull request #10:
 
-- Visibility: **public**. Do not change visibility unless Chris asks.
-- Default branch: `main`
-- `main` protection: **not enabled**. The automation token used for this setup received HTTP 403 on branch-protection and ruleset writes (`Resource not accessible by integration`). `main` is currently unprotected.
-- CI exists and currently runs `api-tests` and `web-lint` on pull requests and on pushes to `main`.
+- Repository: https://github.com/jdc7298/CJC_Trade_IO
+- Owner: GitHub user `jdc7298`. This is not a GitHub organization repository.
+- Visibility: **public** (`private: false`). Chris asked for a company-owned private repository. Visibility was not changed in this workflow. Making the repository private, and moving it to a company organization if that is still required, needs Chris.
+- Default branch: `main` at `2096f85` (merge of pull request #10, mobile tester layout)
+- `main` protection: **not enabled**. GitHub reports `protected: false`. Rechecked 2026-12-24: branch-protection reads and writes, and ruleset writes, returned HTTP 403 (`Resource not accessible by integration`). Ruleset listing returned HTTP 200 with an empty list. Do not treat `main` as protected.
+- CI exists and currently runs `api-tests` and `web-lint` on pull requests and on pushes to `main`. After `develop` exists, CI also runs on pushes to `develop`.
+- Shared `develop` branch: created from current `main` after this refresh lands, unless it already exists on the remote.
+- Feature-branch prefixes `grok/`, `chatgpt/`, and `codex/` are reserved. Empty unused branches are not created in advance. Each tool creates its own branch when it starts work.
 
 Until Chris turns protection on, the rules in this document are still mandatory. They are process rules, not GitHub enforcement.
+
+## Requested collaboration items
+
+These items were requested for the shared repository. Existing documents already cover most of them. This table is the map. Do not recreate a second copy of a document that already exists.
+
+| Requested item | Where it lives | Current state |
+|---|---|---|
+| Repository organization and modular monorepo | [`../architecture/repository-structure.md`](../architecture/repository-structure.md) | Documented. Placeholders remain where code is not split yet. No large code move. |
+| Protected `main` | This document, settings below | Not applied. Admin must enable the listed settings. |
+| Shared development branch | This document | `develop` is created from `main` after this refresh lands. |
+| Separate feature branches for Grok and Codex | [`../../AGENTS.md`](../../AGENTS.md) | Prefixes `grok/` and `codex/` are reserved. ChatGPT uses `chatgpt/`. |
+| Pull request and review requirements | This document and [`.github/pull_request_template.md`](../../.github/pull_request_template.md) | Process rules. GitHub does not yet enforce them. |
+| Automated testing and CI/CD | [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`testing-strategy.md`](testing-strategy.md), [`deployment-strategy.md`](deployment-strategy.md) | CI runs `api-tests` and `web-lint`. Nothing is deployed. |
+| Shared `AGENTS.md` | [`../../AGENTS.md`](../../AGENTS.md) | Present. Every tool must read it before new work. |
+| ADRs | [`../decisions/README.md`](../decisions/README.md) | 0001–0006 and 0011 decided. 0007–0010 proposed. |
+| Centralized implementation backlog | [`../planning/backlog.md`](../planning/backlog.md) | Present. |
+| Development progress docs | [`../planning/progress-tracker.md`](../planning/progress-tracker.md) | Present. |
+| Database migration standards | This document and [`../../db/migrations/README.md`](../../db/migrations/README.md) | Standards documented. Versioned migrations still planned. |
+| API contracts | [`../api/README.md`](../api/README.md) and [`../architecture/api-architecture.md`](../architecture/api-architecture.md) | Design contract plus running OpenAPI. |
+| Security and credential management | This document and [`../architecture/security-architecture.md`](../architecture/security-architecture.md) | Documented. Secret scanning and push protection are enabled. |
+| Separate development, staging, and production | This document and [`deployment-strategy.md`](deployment-strategy.md) | Documented. Only local development exists. |
+| Review before new work | [`../../AGENTS.md`](../../AGENTS.md) | Mandatory for every tool. |
 
 ## Branch model
 
 | Branch | Role |
 |---|---|
 | `main` | Default branch. Always the reviewed simulated build. No direct commits. |
-| `develop` | Shared development branch, useful once several tools are integrating in parallel. Create it from current `main` after this workflow lands. Until `develop` exists, feature branches start from `main`. |
+| `develop` | Shared development branch for parallel tool work. Create it from current `main` if it does not already exist. Until `develop` exists on the remote, feature branches start from `main`. |
 | `grok/<topic>` | Grok feature branches |
 | `chatgpt/<topic>` | ChatGPT feature branches |
 | `codex/<topic>` | Codex feature branches |
@@ -36,8 +62,9 @@ Rules:
 4. Do not push to another tool's branch.
 5. Rebase or merge the latest base into the feature branch before asking for review if the base moved.
 6. After `develop` exists, feature pull requests may target `develop`. Promotion from `develop` to `main` is a separate pull request. Until then, feature pull requests target `main`.
+7. Grok uses `grok/<topic>`. ChatGPT uses `chatgpt/<topic>`. Codex uses `codex/<topic>`. Do not share one feature branch across tools.
 
-`develop` is not created by this documentation change, so the running default branch stays `main`.
+The default branch stays `main`. Creating `develop` does not change that.
 
 ## Pull request and review requirements
 
@@ -66,6 +93,8 @@ Chris remains the owner of merges that enable gated financial behavior.
 ## CI expectations
 
 GitHub Actions workflow: [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
+
+CI runs on every pull request and on pushes to `main`. After `develop` exists, CI also runs on pushes to `develop`. There is no deployment workflow. Staging and production stay undeployed until Chris approves a host.
 
 Current required checks, once protection is enabled:
 
@@ -139,7 +168,7 @@ Details: [`deployment-strategy.md`](deployment-strategy.md).
 
 ## Settings Chris must turn on
 
-The setup token could not change repository administration. Chris, signed in as a repository admin, should apply these settings. Do not treat `main` as protected until GitHub shows the rule as active.
+The setup token could not change repository administration. Rechecked 2026-12-24 after pull request #10: classic protection writes and ruleset writes still return HTTP 403 (`Resource not accessible by integration`). GitHub still reports `main` as `protected: false`. Chris, signed in as a repository admin, should apply these settings. Do not treat `main` as protected until GitHub shows the rule as active.
 
 ### Classic branch protection
 
@@ -158,7 +187,7 @@ The setup token could not change repository administration. Chris, signed in as 
 13. Save the rule
 14. Confirm https://github.com/jdc7298/CJC_Trade_IO/branches shows `main` as protected
 
-Optional after `develop` exists: add a second rule for `develop` with the same pull-request and CI requirements.
+After `develop` exists: add a second rule for `develop` with the same pull-request and CI requirements.
 
 ### Ruleset alternative
 
@@ -182,6 +211,7 @@ These are optional and were not changed by this setup:
 - Settings → General → Pull Requests: consider enabling **Automatically delete head branches** after merge
 - Keep secret scanning and push protection enabled
 - Do not change repository visibility as part of this workflow
+- If Chris still wants a company-owned private repository: make this repository private, and transfer it to a company organization if a user-owned repository is not enough. Those steps were not taken here.
 
 ## What this workflow does not authorize
 

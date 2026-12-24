@@ -108,3 +108,4 @@ Provider research dated 2026-12-24 is cited in the provider documents. Recommend
 - Commercial agreements
 - Live trading, real deposits, or production financial services
 - Changing repository visibility
+- Direct commits to `main`

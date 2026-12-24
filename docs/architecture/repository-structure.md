@@ -12,6 +12,12 @@ The repository is a small monorepo with a running local simulated app. It is not
   apps/
     web/                    Next.js customer web, plus current staff and admin screens
     api/                    FastAPI backend: auth, market, paper finance, intelligence, staff
+    mobile/                 Placeholder README; Expo app not started
+    admin/                  Placeholder README; staff and admin UI still in apps/web
+    intelligence/           Placeholder README; engine still in apps/api
+    research/               Placeholder README
+  packages/                 Placeholder READMEs; domain code still in apps/api and apps/web
+  db/migrations/            Placeholder README; API still uses SQLAlchemy create_all
   scripts/                  Local setup, run, and test helpers
   .github/workflows/        CI: api-tests and web-lint
   docker-compose.yml        Local PostgreSQL

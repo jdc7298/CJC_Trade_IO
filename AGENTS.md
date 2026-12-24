@@ -34,7 +34,7 @@ Branch prefixes:
 
 New Grok work uses `grok/`. New ChatGPT work uses `chatgpt/`. New Codex work uses `codex/`. Existing `cursor/` branches may finish; do not rewrite them onto a new prefix mid-flight.
 
-The shared development branch `develop` is documented in [`docs/operations/collaboration.md`](docs/operations/collaboration.md). Until that branch exists on the remote, branch from current `main`.
+The shared development branch `develop` is documented in [`docs/operations/collaboration.md`](docs/operations/collaboration.md). If `develop` exists on the remote, feature branches may start from `develop`. Until that branch exists, branch from current `main`. Promotion from `develop` to `main` is a separate pull request.
 
 ## Do not duplicate or silently redesign
 

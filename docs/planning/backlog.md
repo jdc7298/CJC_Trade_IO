@@ -2,7 +2,7 @@
 
 Priority is for the simulated company build. Live items stay listed so they are not forgotten, and they remain gated.
 
-Last updated: 2026-12-24, after the tester-ready customer web merge on `main`.
+Last updated: 2026-12-24, after the shared-repo collaboration merge and the phone and tablet layout merge on `main`.
 
 ## Done in the current simulated build
 
@@ -18,11 +18,13 @@ Last updated: 2026-12-24, after the tester-ready customer web merge on `main`.
 - Paper reconciliation
 - Staff strategy review, paper performance, participation, risk, and audit views
 - Tester-ready customer web: login, register, dashboard, research, charts, daily opt-in, paper trading, account history, disclosures
+- Phone and tablet layouts for the customer, staff, and admin web screens
+- Shared-repo collaboration docs: `AGENTS.md`, branch prefixes, pull request rules, ADR 0011
 
 ## P0 — Foundation and safety still open
 
 1. Keep documentation current with approved direction and landed code.
-2. Shared-repo collaboration workflow: `AGENTS.md`, branch prefixes, pull request rules. GitHub `main` protection still needs a repository admin to turn it on.
+2. GitHub `main` protection still needs a repository admin to turn it on. Collaboration docs already landed. After this refresh, create `develop` from current `main` if it does not exist.
 3. MFA enrollment and challenge for staff and sensitive customer actions.
 4. Broader feature-flag surface beyond `LIVE_TRADING_ENABLED`, with live brokerage, deposits, withdrawals, execution, and automation default off.
 5. Kill switch design and tests.
@@ -50,7 +52,7 @@ Last updated: 2026-12-24, after the tester-ready customer web merge on `main`.
 15. Watchlists, alerts, journal, education beyond the placeholder, community invites with no economic rights.
 16. Subscription entitlement model, without live charges until billing is approved.
 17. Mobile client after web flows are stable. Another increment owns the Expo foundation; do not start a second mobile app.
-18. Mobile tester layout fixes belong on that mobile increment's branch, not on unrelated branches.
+18. Phone and tablet layouts for the current customer web landed on `main`. Further Expo work belongs on its own branch. Do not restyle the customer web as a substitute for the Expo app.
 19. Options analytics and simulated options after foundation validation.
 20. Split toward the modular monorepo in [../architecture/repository-structure.md](../architecture/repository-structure.md), one safe extraction at a time.
 

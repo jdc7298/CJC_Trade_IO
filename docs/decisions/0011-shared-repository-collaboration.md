@@ -5,7 +5,7 @@
 
 ## Context
 
-Chris wants Grok, ChatGPT, and Codex to develop in one company GitHub repository without overwriting each other. The repository already uses pull requests for feature work, but `main` is not protected, tools do not yet have reserved branch prefixes, and there is no root agent instruction file.
+Chris wants Grok, ChatGPT, and Codex to develop in one company GitHub repository without overwriting each other. Pull request #9 added the shared workflow, reserved branch prefixes, and `AGENTS.md`. `main` is still not protected. GitHub enforcement still needs a repository admin.
 
 This decision is about how tools share the repository. It does not change product behavior, custody, live-trading gates, or the proposed vendor evaluations in ADRs 0007 through 0010.
 
