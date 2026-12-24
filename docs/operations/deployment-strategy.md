@@ -4,6 +4,8 @@
 
 The local simulated application exists in this repository. Nothing in this document deploys it. Production financial services stay undeployed until approval.
 
+A later tester URL may host the Next.js app and platform Postgres. That hosting path is proposed in [../decisions/0012-hosted-tester-api.md](../decisions/0012-hosted-tester-api.md). Publishing a simulated tester is not production financial deployment, and it still requires an explicit publish step. Live flags stay off.
+
 ## Environments
 
 Development, staging, and production stay separate. They do not share databases, secrets, or hostnames.

@@ -19,6 +19,7 @@
 **/.next/
 **/out/
 **/*.tsbuildinfo
+**/.pglite/
 
 # OS / editor
 .DS_Store

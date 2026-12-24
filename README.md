@@ -8,9 +8,10 @@ Architecture and product documents live in [`docs/`](docs/README.md). Collaborat
 
 ## What runs locally
 
-- Next.js web app in `apps/web`
-- FastAPI backend in `apps/api`
-- PostgreSQL for development and tests
+- Next.js web app in `apps/web`, including the simulated `/backend` API used by a hosted tester URL
+- FastAPI backend in `apps/api` for local OpenAPI and pytest
+- PostgreSQL for local FastAPI development and tests
+- Platform Postgres or local PGlite for the Next.js hosted API
 - Local email/password authentication with hashed passwords
 - Customer and admin roles
 - Provider-independent interfaces for brokerage, market data, and AI
@@ -58,16 +59,16 @@ The values in `.env.example` are local development defaults. Do not reuse them o
 
 ## Run
 
-In one terminal:
-
-```bash
-./scripts/run-api.sh
-```
-
-In another terminal:
+The web tester can run by itself. `./scripts/run-web.sh` serves the UI and `/backend` from Next.js. If `DATABASE_URL` is unset, the web app uses a local PGlite database.
 
 ```bash
 ./scripts/run-web.sh
+```
+
+FastAPI remains available for local OpenAPI and the existing pytest suite:
+
+```bash
+./scripts/run-api.sh
 ```
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
@@ -89,4 +90,4 @@ API health check: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
 
 Live brokerage, real deposits and withdrawals, paid market data, paid AI providers, Redis, cloud deployment, and production financial services are not included.
 
-Customer web routes include login, dashboard, research, charts, daily opt-in, paper trading, education placeholder, and simulated account history. The customer and staff web layouts are usable at phone and tablet widths. Testers should treat every balance as labeled paper cash. This is not live trading and not real money. Charts use TradingView Lightweight Charts (Apache 2.0) with attribution. Seeded development passwords appear on the login screen only for local development. The Expo mobile foundation is documented as next in `docs/planning/mobile-next.md`.
+Customer web routes include login, dashboard, research, charts, daily opt-in, paper trading, education placeholder, and simulated account history. The customer and staff web layouts are usable at phone and tablet widths. Testers should treat every balance as labeled paper cash. This is not live trading and not real money. Charts use TradingView Lightweight Charts (Apache 2.0) with attribution. Seeded development passwords appear on the login screen only for local development. A published tester URL is expected to host this Next.js app and its database; this repository change does not publish or deploy it. The Expo mobile foundation is documented as next in `docs/planning/mobile-next.md`.

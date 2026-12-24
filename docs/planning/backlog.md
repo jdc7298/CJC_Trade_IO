@@ -2,7 +2,7 @@
 
 Priority is for the simulated company build. Live items stay listed so they are not forgotten, and they remain gated.
 
-Last updated: 2026-12-24, after the shared-repo collaboration merge and the phone and tablet layout merge on `main`.
+Last updated: 2026-12-24, after the shared-repo collaboration merge, the phone and tablet layout merge, and the hosted tester API proposal.
 
 ## Done in the current simulated build
 
@@ -20,6 +20,7 @@ Last updated: 2026-12-24, after the shared-repo collaboration merge and the phon
 - Tester-ready customer web: login, register, dashboard, research, charts, daily opt-in, paper trading, account history, disclosures
 - Phone and tablet layouts for the customer, staff, and admin web screens
 - Shared-repo collaboration docs: `AGENTS.md`, branch prefixes, pull request rules, ADR 0011
+- Hosted tester API in the Next.js app, with platform Postgres declared for a later publish. ADR 0012 is Proposed. Nothing is published by that change.
 
 ## P0 — Foundation and safety still open
 

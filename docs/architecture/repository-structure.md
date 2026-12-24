@@ -10,14 +10,15 @@ The repository is a small monorepo with a running local simulated app. It is not
   README.md                 Local run instructions
   docs/                     Product, architecture, decisions, compliance, planning
   apps/
-    web/                    Next.js customer web, plus current staff and admin screens
+    web/                    Next.js customer web, staff and admin screens, and the hosted simulated `/backend` API
     api/                    FastAPI backend: auth, market, paper finance, intelligence, staff
     mobile/                 Placeholder README; Expo app not started
     admin/                  Placeholder README; staff and admin UI still in apps/web
     intelligence/           Placeholder README; engine still in apps/api
     research/               Placeholder README
   packages/                 Placeholder READMEs; domain code still in apps/api and apps/web
-  db/migrations/            Placeholder README; API still uses SQLAlchemy create_all
+  db/migrations/            Placeholder README; local FastAPI still uses SQLAlchemy create_all
+                            Hosted tester schema lives in `apps/web/migrations/`
   scripts/                  Local setup, run, and test helpers
   .github/workflows/        CI: api-tests and web-lint
   docker-compose.yml        Local PostgreSQL
@@ -37,7 +38,7 @@ Inside `apps/api`, the current modules already cover several planned packages:
 | Customer web | `apps/web` customer routes |
 | Admin command center | `apps/web` `/staff` and `/admin` |
 
-There is no Expo app, no versioned migration tool, and no extracted `packages/` code yet. Schema creation currently uses SQLAlchemy `create_all`.
+There is no Expo app and no extracted `packages/` code yet. Local FastAPI schema creation still uses SQLAlchemy `create_all`. The hosted Next.js tester app applies SQL migrations from `apps/web/migrations/`.
 
 ## Target modular monorepo
 
@@ -78,7 +79,7 @@ The target layout keeps one repository and separates deployable apps from shared
 | Customer web | Implemented in `apps/web` | `apps/web` | No |
 | Mobile | Not implemented; see [../planning/mobile-next.md](../planning/mobile-next.md) | `apps/mobile` | Placeholder README only |
 | Admin command center | Staff and admin pages inside `apps/web` | `apps/admin` | Placeholder README only |
-| Backend APIs | Implemented in `apps/api` | `apps/api` | No |
+| Backend APIs | FastAPI in `apps/api`; hosted tester routes in `apps/web` `/backend` | `apps/api` | No |
 | AI engine | Modules inside `apps/api` | `apps/intelligence` | Placeholder README only |
 | Quant research | No separate app | `apps/research` | Placeholder README only |
 | Trading | Paper finance inside `apps/api` | `packages/trading` | Placeholder README only |
@@ -87,7 +88,7 @@ The target layout keeps one repository and separates deployable apps from shared
 | Compliance | Audit, roles, and live-flag refusal inside `apps/api` | `packages/compliance` | Placeholder README only |
 | Billing | Not implemented; live charges gated | `packages/billing` | Placeholder README only |
 | Shared packages | Types live in API schemas and web helpers | `packages/shared` | Placeholder README only |
-| Migrations | `create_all` in `apps/api/app/db.py` | `db/migrations` | Placeholder README only |
+| Migrations | Local FastAPI uses `create_all`; hosted tester app applies `apps/web/migrations/` | `db/migrations` | Hosted SQL exists; repo-level folder still a placeholder |
 
 The current layout is close enough to keep the running app where it is. Placeholders record the target without breaking local setup, CI, or tester flows.
 

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-24.
 
-`main` currently includes the merged simulated foundation through phone and tablet tester layouts, plus the shared-repo collaboration docs. Live trading, real deposits, paid market data, and paid AI remain disabled.
+`main` currently includes the merged simulated foundation through phone and tablet tester layouts, plus the shared-repo collaboration docs. A follow-up branch hosts the simulated API in Next.js so a tester URL can run without FastAPI. Live trading, real deposits, paid market data, and paid AI remain disabled. Nothing is published by that work.
 
 ## Phase status
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-24.
 | 3. Proprietary intelligence engine | In progress | Deterministic analysis and risk math are on `main`. AI stays unavailable unless the local mock is enabled. Grounding rejects invented figures. |
 | 4. Simulated financial infrastructure | In progress | Paper accounts, labeled simulated deposits and withdrawals, ledger, allocations, daily opt-in, portfolio, and reconciliation are on `main`. |
 | 5. Internal command center | In progress | Staff strategy lifecycle, paper performance, risk, and audit views are on `main`. Staff cannot move customer money or place live orders. Scanner and backtesting records remain later. |
-| 6. Customer web and mobile platform | In progress | Tester-ready simulated web is on `main`: login, labeled paper balances, daily opt-in, history, disclosures, and phone and tablet layouts. Expo is documented as next. |
+| 6. Customer web and mobile platform | In progress | Tester-ready simulated web is on `main`: login, labeled paper balances, daily opt-in, history, disclosures, and phone and tablet layouts. A hosted `/backend` API is proposed so a tester URL can run without FastAPI. Expo is documented as next. |
 | 7. Private beta and validation | Not started | Gated |
 | 8. Authorized commercial services | Not started | Gated |
 
@@ -41,7 +41,7 @@ Last updated: 2026-12-24.
 | Master PRD | Done |
 | Business model and revenue | Done |
 | System architecture | Done |
-| ADRs | Done through 0010; 0011 records the shared-repo collaboration workflow |
+| ADRs | Done through 0010; 0011 records the shared-repo collaboration workflow; 0012 proposes hosting the tester API in Next.js |
 | Repository structure | Updated for the running app and the planned modular monorepo |
 | Database schema and ER model | Done; versioned migrations still planned |
 | API architecture | Done as design contract; running OpenAPI is served by the local API |
@@ -70,7 +70,7 @@ Last updated: 2026-12-24.
 
 ## Implementation
 
-The current simulated build uses synthetic sample bars labeled as not live market data. Customer web and staff screens run from `apps/web`. The API runs from `apps/api`.
+The current simulated build uses synthetic sample bars labeled as not live market data. Customer web and staff screens run from `apps/web`. Local pytest still uses FastAPI in `apps/api`. The Next.js app also serves `/backend` for a hosted tester URL.
 
 ## Next documentation updates
 

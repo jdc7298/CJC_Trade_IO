@@ -15,5 +15,6 @@ ADRs record decisions that are actually decided, and proposed items that still n
 | [0009](0009-proposed-ledger-and-data-stores.md) | Ledger and data stores | Proposed |
 | [0010](0010-proposed-cloud-identity-billing.md) | Cloud, identity, AML, billing, bank connectivity | Proposed |
 | [0011](0011-shared-repository-collaboration.md) | Shared repository collaboration for Grok, ChatGPT, and Codex | Decided |
+| [0012](0012-hosted-tester-api.md) | Host the simulated tester API in the Next.js app | Proposed |
 
 A proposed ADR is not authorization to purchase a service, open a vendor account, or enable a live integration.
