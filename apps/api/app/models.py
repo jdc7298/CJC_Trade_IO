@@ -72,6 +72,20 @@ class Instrument(Base):
     bars: Mapped[list["MarketBar"]] = relationship(back_populates="instrument")
 
 
+class ResearchArtifact(Base):
+    """Untrusted research text. Model output is never a price or balance source."""
+
+    __tablename__ = "research_artifacts"
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    author_type: Mapped[str] = mapped_column(String(32), default="deterministic")
+    model_provider: Mapped[str] = mapped_column(String(64), default="none")
+    symbol: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    content: Mapped[str] = mapped_column(Text)
+    grounded: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class MarketBar(Base):
     """Daily OHLCV bar. Synthetic rows set is_mock=true and are labeled."""
 

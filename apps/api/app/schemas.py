@@ -132,6 +132,7 @@ class AICompletionView(BaseModel):
     label: str
     available: bool
     text: str
+    grounded: bool = True
 
 
 class AccountOverview(BaseModel):
