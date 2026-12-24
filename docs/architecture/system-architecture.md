@@ -6,6 +6,8 @@ This is the initial target architecture for documentation and later incremental 
 
 Live brokerage connectivity, real deposits, and live execution are **gated**. Until those gates open, the running system uses mock data, licensed development data when available, sandboxes if later approved, and simulated trading.
 
+The local simulated build still runs FastAPI from `apps/api`. A published tester URL hosts the same simulated API inside the Next.js app and uses platform Postgres. That hosting change is proposed in [../decisions/0012-hosted-tester-api.md](../decisions/0012-hosted-tester-api.md). It does not enable live trading or production financial services.
+
 ## Context
 
 ```text

@@ -4,7 +4,7 @@
 
 Logical schema for the application database. Physical types assume PostgreSQL, which the local simulated build already uses. This document is not itself a migration and not a live brokerage books-and-records system.
 
-The local API currently creates tables with SQLAlchemy `create_all`. Versioned migrations are planned in `db/migrations/`. Standards are in [../operations/collaboration.md](../operations/collaboration.md).
+The local FastAPI process currently creates tables with SQLAlchemy `create_all`. The hosted Next.js tester app applies additive SQL in `apps/web/migrations/`. Repo-level versioned migrations remain planned in `db/migrations/`. Standards are in [../operations/collaboration.md](../operations/collaboration.md).
 
 Live cash, positions, and transfers, when they exist, are sourced from the brokerage partner. The application stores references, cached displays, authorization records, and reconciliation results. Simulated cash and positions live in the paper ledger and are labeled simulated.
 

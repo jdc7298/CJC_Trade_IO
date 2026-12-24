@@ -38,7 +38,7 @@ These items were requested for the shared repository. Existing documents already
 | Centralized implementation backlog | [`../planning/backlog.md`](../planning/backlog.md) | Present. |
 | Development progress docs | [`../planning/progress-tracker.md`](../planning/progress-tracker.md) | Present. |
 | Database migration standards | This document and [`../../db/migrations/README.md`](../../db/migrations/README.md) | Standards documented. Versioned migrations still planned. |
-| API contracts | [`../api/README.md`](../api/README.md) and [`../architecture/api-architecture.md`](../architecture/api-architecture.md) | Design contract plus running OpenAPI. |
+| API contracts | [`../api/README.md`](../api/README.md) and [`../architecture/api-architecture.md`](../architecture/api-architecture.md) | Design contract plus local FastAPI OpenAPI. Hosted tester routes live under Next.js `/backend`. |
 | Security and credential management | This document and [`../architecture/security-architecture.md`](../architecture/security-architecture.md) | Documented. Secret scanning and push protection are enabled. |
 | Separate development, staging, and production | This document and [`deployment-strategy.md`](deployment-strategy.md) | Documented. Only local development exists. |
 | Review before new work | [`../../AGENTS.md`](../../AGENTS.md) | Mandatory for every tool. |

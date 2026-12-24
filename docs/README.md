@@ -68,6 +68,7 @@ Decision labels used throughout:
 | [decisions/0009-proposed-ledger-and-data-stores.md](decisions/0009-proposed-ledger-and-data-stores.md) | **Proposed:** ledger and application data stores |
 | [decisions/0010-proposed-cloud-identity-billing.md](decisions/0010-proposed-cloud-identity-billing.md) | **Proposed:** cloud, identity, AML, billing, bank connectivity |
 | [decisions/0011-shared-repository-collaboration.md](decisions/0011-shared-repository-collaboration.md) | **Decided:** Grok, ChatGPT, and Codex share this repository through feature branches and pull requests |
+| [decisions/0012-hosted-tester-api.md](decisions/0012-hosted-tester-api.md) | **Proposed:** host the simulated tester API in the Next.js app |
 
 ### Providers
 

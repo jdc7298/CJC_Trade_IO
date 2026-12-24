@@ -2,7 +2,7 @@
 
 ## Status
 
-This document is the design contract. A FastAPI server now runs locally from `apps/api`. Some implemented routes use unversioned paths such as `/auth/login` and `/paper/account`; the generated OpenAPI document at `/openapi.json` is the running contract. When implementation and this design disagree, update this document in the same pull request or record an ADR proposal.
+This document is the design contract. A FastAPI server still runs locally from `apps/api`. The Next.js app also serves the same simulated routes under `/backend` so a published tester URL can run without a separate FastAPI process. Some implemented routes use unversioned paths such as `/auth/login` and `/paper/account`; the generated FastAPI OpenAPI document at `/openapi.json` remains the local running contract. When implementation and this design disagree, update this document in the same pull request or record an ADR proposal. See [../decisions/0012-hosted-tester-api.md](../decisions/0012-hosted-tester-api.md).
 
 Contract locations are listed in [../api/README.md](../api/README.md).
 
