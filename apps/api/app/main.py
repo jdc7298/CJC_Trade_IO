@@ -1,0 +1,48 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import get_settings
+from app.db import SessionLocal, init_db
+from app.routers import accounts, admin, auth, health, providers
+from app.seed import seed_development_users
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    settings = get_settings()
+    init_db()
+    if settings.seed_on_startup and settings.app_env == "development":
+        db = SessionLocal()
+        try:
+            seed_development_users(db)
+        finally:
+            db.close()
+    yield
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    app = FastAPI(
+        title="CJC Trade IO API",
+        version="0.1.0",
+        description="Local Phase 1 foundation. Live brokerage and live trading are disabled.",
+        lifespan=lifespan,
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    app.include_router(health.router)
+    app.include_router(auth.router)
+    app.include_router(accounts.router)
+    app.include_router(providers.router)
+    app.include_router(admin.router)
+    return app
+
+
+app = create_app()

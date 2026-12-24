@@ -1,0 +1,95 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { ReactNode, useEffect, useState } from "react";
+import { api, UserPublic } from "@/lib/api";
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [user, setUser] = useState<UserPublic | null>(null);
+
+  useEffect(() => {
+    api
+      .me()
+      .then(setUser)
+      .catch(() => {
+        setUser(null);
+        if (pathname !== "/login" && pathname !== "/register") {
+          router.replace("/login");
+        }
+      });
+  }, [pathname, router]);
+
+  async function onLogout() {
+    await api.logout();
+    setUser(null);
+    router.replace("/login");
+  }
+
+  return (
+    <div className="min-h-screen">
+      <header className="border-b border-[var(--line)] bg-[var(--card)]">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-[var(--muted)]">CJC Trade IO</p>
+            <h1 className="text-lg font-semibold">Local foundation</h1>
+          </div>
+          <nav className="flex items-center gap-4 text-sm">
+            {user ? (
+              <>
+                <Link className={pathname === "/dashboard" ? "text-[var(--accent)]" : ""} href="/dashboard">
+                  Dashboard
+                </Link>
+                {user.role === "admin" ? (
+                  <Link className={pathname === "/admin" ? "text-[var(--accent)]" : ""} href="/admin">
+                    Admin
+                  </Link>
+                ) : null}
+                <span className="text-[var(--muted)]">
+                  {user.display_name} · {user.role}
+                </span>
+                <button
+                  className="rounded border border-[var(--line)] px-3 py-1 hover:border-[var(--accent)]"
+                  onClick={onLogout}
+                  type="button"
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link href="/login">Log in</Link>
+                <Link href="/register">Register</Link>
+              </>
+            )}
+          </nav>
+        </div>
+      </header>
+      <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+    </div>
+  );
+}
+
+export function useCurrentUser() {
+  const [user, setUser] = useState<UserPublic | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    api
+      .me()
+      .then((value) => {
+        setUser(value);
+        setError(null);
+      })
+      .catch((err: Error) => {
+        setUser(null);
+        setError(err.message);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  return { user, loading, error };
+}
