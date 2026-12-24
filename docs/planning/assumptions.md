@@ -14,5 +14,5 @@ These assumptions let documentation proceed. If an assumption is wrong, the affe
 10. Web comes before mobile.
 11. Options come after the equity and ETF foundation is validated.
 12. This documentation does not authorize purchases, commercial agreements, real deposits, or live trades.
-13. The application scaffold may land separately and should follow these documents unless an ADR is updated.
+13. The application now lives in this repository and should follow these documents unless an ADR is updated.
 14. Historical source review findings describe the previous organization only.

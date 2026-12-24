@@ -2,9 +2,11 @@
 
 ## Status
 
-Target API design for later implementation. No API server is created by this documentation change.
+This document is the design contract. A FastAPI server now runs locally from `apps/api`. Some implemented routes use unversioned paths such as `/auth/login` and `/paper/account`; the generated OpenAPI document at `/openapi.json` is the running contract. When implementation and this design disagree, update this document in the same pull request or record an ADR proposal.
 
-Live brokerage, deposit, withdrawal, and execution endpoints exist in the design so clients and flags can be built safely. Those endpoints remain **gated** and must refuse live action while flags are off.
+Contract locations are listed in [../api/README.md](../api/README.md).
+
+Live brokerage, deposit, withdrawal, and execution endpoints exist in the design so clients and flags can be built safely. Those endpoints remain **gated** and must refuse live action while flags are off. The current build refuses live orders.
 
 ## Style
 
