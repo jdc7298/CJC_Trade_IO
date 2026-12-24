@@ -57,8 +57,11 @@ export default function ChartsPage() {
       }
     };
     window.addEventListener("resize", onResize);
+    const observer = new ResizeObserver(onResize);
+    observer.observe(containerRef.current);
     return () => {
       window.removeEventListener("resize", onResize);
+      observer.disconnect();
       chart.remove();
     };
   }, [bars]);
@@ -71,18 +74,23 @@ export default function ChartsPage() {
           <p className="mt-2 text-sm text-[var(--muted)]">
             Candles use synthetic sample bars labeled as not live market data. Charting uses
             TradingView Lightweight Charts under Apache 2.0, with attribution to{" "}
-            <a className="text-[var(--accent)]" href="https://www.tradingview.com/" rel="noreferrer" target="_blank">
+            <a
+              className="inline-flex min-h-11 items-center text-[var(--accent)]"
+              href="https://www.tradingview.com/"
+              rel="noreferrer"
+              target="_blank"
+            >
               TradingView
             </a>
             .
           </p>
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {["SPY", "QQQ", "AAPL", "MSFT"].map((item) => (
             <button
-              className={`rounded border px-3 py-1 text-sm ${
-                symbol === item ? "border-[var(--accent)]" : "border-[var(--line)]"
+              className={`btn text-sm ${
+                symbol === item ? "border border-[var(--accent)]" : "btn-secondary"
               }`}
               key={item}
               onClick={() => setSymbol(item)}
@@ -92,8 +100,8 @@ export default function ChartsPage() {
             </button>
           ))}
         </div>
-        {bars[0] ? <p className="text-sm text-[var(--warn)]">{bars[0].label}</p> : null}
-        <div className="overflow-hidden rounded-xl border border-[var(--line)]" ref={containerRef} />
+        {bars[0] ? <p className="text-sm text-[var(--warn)] wrap-text">{bars[0].label}</p> : null}
+        <div className="w-full overflow-hidden rounded-xl border border-[var(--line)]" ref={containerRef} />
       </div>
     </AppShell>
   );

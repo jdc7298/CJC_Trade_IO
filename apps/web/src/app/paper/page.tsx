@@ -49,14 +49,14 @@ export default function PaperPage() {
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
         {portfolio ? (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
-            <p className="text-sm text-[var(--warn)]">{portfolio.label}</p>
-            <p className="mt-2 text-sm text-[var(--muted)]">
+          <section className="card">
+            <p className="text-sm text-[var(--warn)] wrap-text">{portfolio.label}</p>
+            <p className="mt-2 text-sm text-[var(--muted)] wrap-text">
               Simulated cash {portfolio.cash_usd} · equity {portfolio.equity}
             </p>
             <ul className="mt-3 space-y-1 text-sm text-[var(--muted)]">
               {portfolio.positions.map((position) => (
-                <li key={position.symbol}>
+                <li className="wrap-text" key={position.symbol}>
                   {position.symbol} qty {position.quantity} · mark {position.mark ?? "unavailable"} ·{" "}
                   {position.mark_label}
                 </li>
@@ -64,14 +64,14 @@ export default function PaperPage() {
             </ul>
           </section>
         ) : null}
-        <form className="flex flex-wrap gap-3" onSubmit={onSubmit}>
+        <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" onSubmit={onSubmit}>
           <input
-            className="rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+            className="field"
             value={symbol}
             onChange={(event) => setSymbol(event.target.value.toUpperCase())}
           />
           <select
-            className="rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+            className="field"
             value={side}
             onChange={(event) => setSide(event.target.value)}
           >
@@ -79,16 +79,17 @@ export default function PaperPage() {
             <option value="sell">Sell</option>
           </select>
           <input
-            className="rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+            className="field"
+            inputMode="decimal"
             value={quantity}
             onChange={(event) => setQuantity(event.target.value)}
           />
-          <button className="rounded bg-[var(--accent)] px-4 py-2 font-medium text-[#06221f]" type="submit">
+          <button className="btn btn-primary w-full" type="submit">
             Submit paper order
           </button>
         </form>
         {lastOrder ? (
-          <p className="text-sm text-[var(--warn)]">
+          <p className="text-sm text-[var(--warn)] wrap-text">
             {lastOrder.label}: {lastOrder.side} {lastOrder.quantity} {lastOrder.symbol} @ {lastOrder.fill_price}
           </p>
         ) : null}

@@ -101,9 +101,9 @@ export default function DailyPage() {
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
         {message ? <p className="text-[var(--accent)]">{message}</p> : null}
         {participation ? (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
+          <section className="card">
             <h3 className="font-semibold">Session status</h3>
-            <p className="mt-2 text-sm text-[var(--warn)]">{participation.label}</p>
+            <p className="mt-2 text-sm text-[var(--warn)] wrap-text">{participation.label}</p>
             {participation.items.length === 0 ? (
               <p className="mt-2 text-sm text-[var(--muted)]">
                 No simulated allocation yet. Allocate paper capital before opting in.
@@ -121,34 +121,35 @@ export default function DailyPage() {
           </section>
         ) : null}
         {strategies.map((strategy) => (
-          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5" key={strategy.id}>
-            <p className="text-sm text-[var(--warn)]">{strategy.label}</p>
+          <section className="card" key={strategy.id}>
+            <p className="text-sm text-[var(--warn)] wrap-text">{strategy.label}</p>
             <h3 className="mt-2 font-semibold">{strategy.name}</h3>
             <p className="mt-2 text-sm text-[var(--muted)]">{strategy.description}</p>
             <p className="mt-2 text-sm text-[var(--muted)]">{strategy.disclaimer}</p>
           </section>
         ))}
-        <form className="flex flex-wrap gap-3" onSubmit={onAllocate}>
+        <form className="flex flex-col gap-3 sm:flex-row" onSubmit={onAllocate}>
           <input
-            className="rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+            className="field sm:max-w-40"
+            inputMode="decimal"
             value={capital}
             onChange={(event) => setCapital(event.target.value)}
           />
-          <button className="rounded bg-[var(--accent)] px-4 py-2 font-medium text-[#06221f]" type="submit">
+          <button className="btn btn-primary w-full whitespace-nowrap sm:w-auto" type="submit">
             Allocate simulated capital
           </button>
         </form>
-        <div className="flex gap-3">
-          <button className="rounded border border-[var(--line)] px-4 py-2" onClick={onOptIn} type="button">
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <button className="btn btn-secondary w-full sm:w-auto" onClick={onOptIn} type="button">
             Opt in for session
           </button>
-          <button className="rounded border border-[var(--line)] px-4 py-2" onClick={onCancel} type="button">
+          <button className="btn btn-secondary w-full sm:w-auto" onClick={onCancel} type="button">
             Cancel opt-in
           </button>
         </div>
         <ul className="text-sm text-[var(--muted)]">
           {allocations.map((allocation) => (
-            <li key={allocation.id}>
+            <li className="wrap-text" key={allocation.id}>
               {allocation.label}: {allocation.max_capital}
             </li>
           ))}

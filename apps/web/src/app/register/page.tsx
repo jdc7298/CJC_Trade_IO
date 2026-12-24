@@ -30,7 +30,7 @@ export default function RegisterPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-md rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
+      <div className="card mx-auto w-full max-w-md">
         <h2 className="text-xl font-semibold">Create a local account</h2>
         <p className="mt-2 text-sm text-[var(--warn)]">
           New tester accounts receive labeled paper cash. This is not live trading and not real
@@ -44,44 +44,46 @@ export default function RegisterPage() {
           <label className="block text-sm">
             Display name
             <input
-              className="mt-1 w-full rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+              className="field"
               value={displayName}
               onChange={(event) => setDisplayName(event.target.value)}
+              autoComplete="nickname"
               required
             />
           </label>
           <label className="block text-sm">
             Email
             <input
-              className="mt-1 w-full rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+              className="field"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               type="email"
+              autoComplete="username"
               required
             />
           </label>
           <label className="block text-sm">
             Password (10+ characters)
             <input
-              className="mt-1 w-full rounded border border-[var(--line)] bg-[#0b1220] px-3 py-2"
+              className="field"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               type="password"
+              autoComplete="new-password"
               minLength={10}
               required
             />
           </label>
           {error ? <p className="text-sm text-[var(--danger)]">{error}</p> : null}
-          <button
-            className="w-full rounded bg-[var(--accent)] px-4 py-2 font-medium text-[#06221f] disabled:opacity-60"
-            disabled={pending}
-            type="submit"
-          >
+          <button className="btn btn-primary w-full disabled:opacity-60" disabled={pending} type="submit">
             {pending ? "Creating…" : "Create account"}
           </button>
         </form>
         <p className="mt-4 text-sm text-[var(--muted)]">
-          Already registered? <Link href="/login">Log in</Link>
+          Already registered?{" "}
+          <Link className="inline-flex min-h-11 items-center" href="/login">
+            Log in
+          </Link>
         </p>
       </div>
     </AppShell>
