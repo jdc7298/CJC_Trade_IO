@@ -3,6 +3,7 @@ import os
 os.environ["APP_ENV"] = "test"
 os.environ["SEED_ON_STARTUP"] = "false"
 os.environ["LIVE_TRADING_ENABLED"] = "false"
+os.environ["AI_PROVIDER"] = "stub"
 os.environ.setdefault(
     "TEST_DATABASE_URL",
     "postgresql+psycopg://cjc:cjc_local_dev@127.0.0.1:5432/cjc_trade_test",
@@ -31,7 +32,7 @@ def reset_database():
     try:
         db.execute(
             text(
-                "TRUNCATE market_bars, instruments, audit_events, simulated_accounts, users "
+                "TRUNCATE research_artifacts, market_bars, instruments, audit_events, simulated_accounts, users "
                 "RESTART IDENTITY CASCADE"
             )
         )
@@ -59,7 +60,7 @@ def reset_database():
     try:
         db.execute(
             text(
-                "TRUNCATE market_bars, instruments, audit_events, simulated_accounts, users "
+                "TRUNCATE research_artifacts, market_bars, instruments, audit_events, simulated_accounts, users "
                 "RESTART IDENTITY CASCADE"
             )
         )

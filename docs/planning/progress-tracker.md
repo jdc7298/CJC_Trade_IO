@@ -8,7 +8,7 @@ Last updated: 2026-12-24.
 |---|---|---|
 | 1. Company and technical foundation | In progress | Architecture docs imported. Local auth, roles, and labeled stubs exist on the foundation branch. |
 | 2. Financial data infrastructure | In progress | Synthetic labeled sample data, validation, storage, and basic indicators. No paid market-data contract. |
-| 3. Proprietary intelligence engine | Not started | Architecture documented |
+| 3. Proprietary intelligence engine | In progress | Deterministic analysis and risk math; AI unavailable unless local mock; grounding rejects invented figures |
 | 4. Simulated financial infrastructure | Not started | Architecture documented |
 | 5. Internal command center | Not started | Architecture documented |
 | 6. Customer web and mobile platform | Not started | Requirements documented |

@@ -48,6 +48,6 @@ def ai_complete(
 ) -> AICompletionView:
     del user
     result = get_ai_provider().complete(payload.prompt)
-    if result.available:
-        raise RuntimeError("Stub AI provider cannot report as available.")
+    if result.available and result.source != "local_mock":
+        raise RuntimeError("Only the local mock AI provider may report as available.")
     return result

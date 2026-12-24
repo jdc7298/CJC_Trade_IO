@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.db import SessionLocal, init_db
 from app.market.store import ingest_synthetic_bars
-from app.routers import accounts, admin, auth, health, market, providers
+from app.routers import accounts, admin, auth, health, intelligence, market, providers
 from app.seed import seed_development_users
 
 
@@ -45,6 +45,7 @@ def create_app() -> FastAPI:
     app.include_router(accounts.router)
     app.include_router(providers.router)
     app.include_router(market.router)
+    app.include_router(intelligence.router)
     app.include_router(admin.router)
     return app
 

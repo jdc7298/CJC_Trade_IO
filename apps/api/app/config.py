@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     cookie_secure: bool = False
     seed_on_startup: bool = True
     live_trading_enabled: bool = False
+    ai_provider: str = "stub"
     seed_admin_email: str = "admin@cjc.local"
     seed_admin_password: str = "AdminDev123!"
     seed_user_email: str = "user@cjc.local"
@@ -37,7 +38,11 @@ class Settings(BaseSettings):
     def validate_runtime(self) -> None:
         if self.live_trading_enabled:
             raise RuntimeError(
-                "LIVE_TRADING_ENABLED is not allowed in the Phase 1 foundation."
+                "LIVE_TRADING_ENABLED is not allowed in the simulated build."
+            )
+        if self.ai_provider not in {"stub", "local_mock"}:
+            raise RuntimeError(
+                "AI_PROVIDER must be stub or local_mock. Paid AI providers are not enabled."
             )
         if self.app_env == "production" and self.jwt_secret == DEV_JWT_SECRET:
             raise RuntimeError("JWT_SECRET must be set to a non-default value.")
