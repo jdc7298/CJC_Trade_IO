@@ -16,13 +16,13 @@ Items below are unresolved. They need Chris's approval, official research, or qu
 10. Display rule when reconciliation is broken: last verified snapshot versus hide figures. Documentation currently defaults to last verified with as-of labeling.
 11. Any purchase, vendor account, commercial agreement, real deposit, live trade, or production financial deployment.
 
-## Pending official research
+## Cited research, still unresolved
 
 12. Brokerage: official comparison dated 2026-12-24 is cited. Still unresolved: current Alpaca eligibility for this unregistered startup, partner commercial price, setup cost, clearing-deposit amount, and written confirmation of account types. No provider is selected.
 13. Market data: official comparison dated 2026-12-24 is cited. Still unresolved: which commercial display license to buy, Alpaca Broker API customer-display rights, and whether any free tier may be used after Chris approves account creation. No vendor is selected.
-14. Financial infrastructure comparison: Plaid, Persona, Alloy, Stripe, Mercury, QuickBooks, Modern Treasury, and overlap with broker-included services.
-15. Charting and LEAN license terms.
-16. Published prices for the cost estimate table.
+14. Financial infrastructure: official comparison dated 2026-12-24 is cited. Still unresolved: Plaid unit rates, Alloy pricing, Persona Startup Program amounts, Modern Treasury dollar pricing, Mercury Plus price conflict, and whether this startup will be approved by Mercury, Stripe, Plaid Production, Persona, or Alloy. No vendor is selected.
+15. Stack licensing is cited. Still unresolved: final stack selection, AWS/Redis/GitHub/Docker commercial terms, and QuantConnect cloud subscription prices.
+16. Company cost total remains unknown until vendors are selected and unpublished commercial prices are quoted.
 
 ## Needs qualified legal or compliance review
 

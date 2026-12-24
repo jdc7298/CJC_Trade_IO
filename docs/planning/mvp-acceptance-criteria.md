@@ -6,7 +6,7 @@ The foundational MVP is a simulated product. It is accepted only if live brokera
 
 - Architecture, PRD, ADRs, schema, API, security, and planning documents exist and match the approved direction.
 - Historical previous-organization practice is labeled as not this company's model.
-- Provider facts that lack official research are marked pending.
+- Provider facts are cited from official research, and unpublished prices stay unknown.
 
 ## Foundation
 

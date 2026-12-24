@@ -36,7 +36,7 @@ Intended live path, after approvals:
 6. Broker processes authorized money movement. The company does not take custody in between.
 7. Displayed balances update from brokerage records and reconciliation.
 
-Exact ACH timing, return handling, and eligibility are **pending official research**.
+Alpaca retail fee schedule, which does not automatically apply to partner accounts, publishes a $25 ACH return fee. Exact partner ACH timing, return handling, and eligibility for this company remain unpublished or unconfirmed.
 
 ## Allocation and daily participation
 

@@ -6,7 +6,7 @@ Record a cost only where a cited published price exists. Otherwise the cost is *
 
 No service is purchased by this documentation.
 
-Brokerage figures below are cited from the 2026-12-24 official brokerage comparison. Market-data figures are cited from the 2026-12-24 official market-data comparison. Billing, cloud, identity, and other vendor prices remain unknown because the official financial-infrastructure comparison was not available when this file was updated.
+Brokerage figures below are cited from the 2026-12-24 official brokerage comparison. Market-data figures are cited from the 2026-12-24 official market-data comparison. Financial-infrastructure and stack-license figures are cited from the 2026-12-24 official financial-infrastructure comparison. Prices those files mark unpublished remain unknown.
 
 ## Current known spend
 
@@ -79,27 +79,49 @@ These are published list prices. They are not a purchase, and individual plans g
 | Alpha Vantage premium monthly | $49.99, $99.99, $149.99, $199.99, $249.99 | [Alpha Vantage Premium](https://www.alphavantage.co/premium/) |
 | Alpha Vantage commercial price | Unknown; contact sales | [Alpha Vantage Terms](https://www.alphavantage.co/terms_of_service/) |
 
+## Cited published financial-infrastructure and stack figures
+
+These are published list prices. They are not a purchase, and they are not a quote that this company will be accepted.
+
+| Item | Published figure | Citation |
+|---|---|---|
+| Plaid Pay as You Go | $0/month; production usage billed; sandbox free | [Plaid pricing](https://plaid.com/pricing/). Per-product unit rates not published |
+| Persona Essential | Starting at $250/month; 12-month minimum | [Persona pricing](https://withpersona.com/pricing). Startup Program allotment amounts not published |
+| Alloy commercial pricing | Unknown; not published | Pricing URL returned 404 on 2026-12-24 |
+| Stripe domestic cards | 2.9% + $0.30 per successful transaction | [Stripe pricing](https://stripe.com/pricing) |
+| Stripe Billing | 0.7% of subscription volume; payments pricing applies separately | Same page |
+| Stripe ACH Direct Debit | 0.8%, $5.00 cap | Same page |
+| Stripe Identity | $1.50 per verification; ID number lookup $0.50; first 50 verifications free on the Identity marketing page | [Stripe pricing](https://stripe.com/pricing); [Stripe Identity](https://stripe.com/identity) |
+| Stripe Financial Connections instant verification | $1.50 | [Stripe pricing](https://stripe.com/pricing) |
+| Stripe setup fees | None published | Same page |
+| Mercury banking and essential tools | $0/mo | [Mercury pricing](https://mercury.com/pricing) |
+| Mercury Plus | $29.90/mo on pricing cards; FAQ says paid plans start at $35/month | Same page. The published figures conflict |
+| Mercury Pro | $299/mo | Same page |
+| Mercury ACH and domestic wires | $0 | Same page |
+| QuickBooks Online Free | $0/mo | [QuickBooks Online pricing](https://quickbooks.intuit.com/pricing/) |
+| QuickBooks Simple Start / Essentials / Plus / Advanced | $38 / $85 / $140 / $340 per month; Simple Start promotional $19/mo for 3 months | Same page |
+| Modern Treasury dollar pricing | Unknown; not published | [Modern Treasury pricing](https://www.moderntreasury.com/pricing) |
+| Supabase Free / Pro / Team | $0 / from $25 / from $599 per month | [Supabase pricing](https://supabase.com/pricing) |
+| Expo Application Services | Free $0; Starter $19/mo + usage; Production $199/mo + usage | [Expo pricing](https://expo.dev/pricing). Optional for local development |
+| QuantConnect US Equity Security Master / daily bulk / minute bulk | $600 / $2,136 / $11,760 per year | [US Equity data](https://www.quantconnect.com/docs/v2/lean-cli/datasets/quantconnect/us-equity). LEAN engine itself is published as free to download and extend for commercial purposes |
+| Sentry Developer / Team / Business | Free; $29/mo; $89/mo | [Sentry pricing](https://sentry.io/pricing/) |
+| TradingView Lightweight Charts library | Apache 2.0; no separate library price published in the cited research | Attribution required. Charts still need licensed market data |
+
 ## Unknown infrastructure costs
 
 | Area | Candidate | Cost | Citation |
 |---|---|---|---|
-| Web and API hosting | AWS or alternative | Unknown | Pending official research |
-| App database | Supabase/PostgreSQL | Unknown | Pending official research |
-| Cache | Redis | Unknown | Pending official research |
+| Web and API hosting | AWS or alternative | Unknown | Outside the assigned provider list |
+| Cache | Redis | Unknown | Outside the assigned provider list |
 | Market data customer-display total for this company | Massive Business or alternative, plus any exchange fees | Unknown as a company total | List prices cited above; exchange fees, startup discount eligibility, and selected plan are not decided |
-| Charts | TradingView Lightweight Charts | Unknown | Pending official research; licensing also unknown |
-| Trading engine | QuantConnect LEAN | Unknown | Pending official research |
-| Model APIs | Grok/xAI, OpenAI, Claude, Gemini, others | Unknown | Pending official research |
-| Bank connectivity | Plaid | Unknown | Pending official research |
-| Identity | Persona or broker KYC | Unknown | Pending official research |
-| AML | Alloy or broker compliance | Unknown | Pending official research |
-| Billing | Stripe | Unknown | Pending official research |
-| Operating bank | Mercury or similar | Unknown | Pending official research |
-| Accounting | QuickBooks Online | Unknown | Pending official research |
-| Reconciliation tooling | Modern Treasury or internal | Unknown | Pending official research |
-| Error monitoring | Sentry | Unknown | Pending official research |
-| CI | GitHub Actions | Unknown | Pending official research |
+| Model APIs | Grok/xAI, OpenAI, Claude, Gemini, others | Unknown | Not covered by the completed provider comparisons |
+| Plaid production usage | Plaid | Unknown | Unit rates not published |
+| Alloy | Alloy | Unknown | Pricing not published |
+| Modern Treasury | Modern Treasury | Unknown | Dollar pricing not published |
+| QuantConnect cloud subscription | QuantConnect | Unknown | Not fully tabulated in the cited research |
+| CI | GitHub Actions | Unknown | Outside the assigned provider list |
 | Domain, email, support desk | Unselected | Unknown | Not researched |
+| Company total monthly run-rate | All selected vendors | Unknown | No vendor is selected, and several commercial prices are unpublished |
 
 ## What can be said without a full price list
 

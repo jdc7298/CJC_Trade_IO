@@ -7,7 +7,7 @@ These assumptions let documentation proceed. If an assumption is wrong, the affe
 3. Initial customers, when any exist, are served in a U.S. stocks and ETFs context. Exact customer eligibility is unresolved.
 4. A regulated brokerage partner will be the custodian. The company will not operate as the custodian.
 5. Simulated MVP work can proceed with mock data before any vendor purchase.
-6. Official provider research will supply pricing, eligibility, licensing, and API behavior. Until then those facts stay pending.
+6. Official provider research dated 2026-12-24 supplies cited pricing, eligibility, licensing, and API behavior. Facts those files mark unpublished stay unknown.
 7. Stripe, if later approved, is for subscriptions only.
 8. Community invites can exist without economic rights.
 9. Staffing may be small at the start, so dual-control design may need a Chris-approved interim rule.

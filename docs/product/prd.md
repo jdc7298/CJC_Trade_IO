@@ -150,7 +150,7 @@ Proposed stack items are listed in [../architecture/system-architecture.md](../a
 
 - Do not purchase services, create paid infrastructure, accept real deposits, execute live trades, enter commercial agreements, or deploy production financial services without Chris's explicit approval.
 - Do not invent provider pricing, eligibility, licensing, or API behavior.
-- Determine what a future brokerage partner already includes so infrastructure is not duplicated. That determination is **pending official research**.
+- Determine what a future brokerage partner already includes so infrastructure is not duplicated. Official research dated 2026-12-24 is cited in the provider comparisons. No partner is selected.
 
 ## 15. Acceptance of this PRD
 

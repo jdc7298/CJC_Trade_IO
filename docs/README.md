@@ -63,13 +63,13 @@ Decision labels used throughout:
 | [decisions/0009-proposed-ledger-and-data-stores.md](decisions/0009-proposed-ledger-and-data-stores.md) | **Proposed:** ledger and application data stores |
 | [decisions/0010-proposed-cloud-identity-billing.md](decisions/0010-proposed-cloud-identity-billing.md) | **Proposed:** cloud, identity, AML, billing, bank connectivity |
 
-### Providers (pending official research)
+### Providers
 
 | Document | Purpose |
 |---|---|
 | [providers/brokerage-comparison.md](providers/brokerage-comparison.md) | Brokerage evaluation cited from official research dated 2026-12-24; no provider selected |
 | [providers/market-data-comparison.md](providers/market-data-comparison.md) | Market-data evaluation cited from official research dated 2026-12-24; no vendor selected |
-| [providers/financial-infrastructure-comparison.md](providers/financial-infrastructure-comparison.md) | Bank, billing, identity, AML, ledger, accounting; facts pending |
+| [providers/financial-infrastructure-comparison.md](providers/financial-infrastructure-comparison.md) | Bank, billing, identity, AML, ledger, accounting; cited from official research dated 2026-12-24; no vendor selected |
 
 ### Compliance, risk, operations, planning
 
@@ -92,7 +92,7 @@ Decision labels used throughout:
 
 Approved direction: company working foundation dated 2026-12-24. Historical source review of the previous organization is labeled in [historical/previous-organization-practice.md](historical/previous-organization-practice.md).
 
-Provider research is a separate workstream. Brokerage and market-data comparisons dated 2026-12-24 are cited in the provider documents. The financial-infrastructure comparison was not available when this set was updated; that section stays pending and does not invent pricing, eligibility, or API behavior.
+Provider research dated 2026-12-24 is cited in the provider documents. Recommendations in those documents are evaluation order, not a purchase. Prices marked unpublished in that research stay unknown.
 
 ## Out of scope for this documentation change
 

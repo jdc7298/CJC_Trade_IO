@@ -53,7 +53,7 @@ Track:
 
 Backtest, paper, and live results stay separate. Customer-facing performance, if shown, includes losses and the fact that past results do not predict future results.
 
-QuantConnect LEAN is the **proposed** trading engine for research and backtesting. License and operating model are **pending official research**.
+QuantConnect LEAN is the **proposed** trading engine for research and backtesting. Official research dated 2026-12-24 cites Apache 2.0 and published commercial engine use. LEAN’s engine license is not a market-data license. QuantConnect US Equity download prices are cited in [../providers/financial-infrastructure-comparison.md](../providers/financial-infrastructure-comparison.md). LEAN is not selected.
 
 ## Approval
 

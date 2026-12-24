@@ -4,7 +4,7 @@ Status: **cited from official research dated 2026-12-24**. This is not a purchas
 
 Source research: brokerage provider comparison dated 2026-12-24, using official provider pages only. If a fact was not on a cited page, that research marked it **not published**. No accounts were opened.
 
-Market-data and broader financial-infrastructure comparisons were still pending when this file was updated. Those topics remain in [market-data-comparison.md](market-data-comparison.md) and [financial-infrastructure-comparison.md](financial-infrastructure-comparison.md).
+Market-data and financial-infrastructure comparisons dated 2026-12-24 are cited in [market-data-comparison.md](market-data-comparison.md) and [financial-infrastructure-comparison.md](financial-infrastructure-comparison.md).
 
 ## Decision state
 

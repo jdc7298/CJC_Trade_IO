@@ -60,7 +60,7 @@ The company stores status and provider references. The broker remains the accoun
 
 ## Identity and AML
 
-Identity is expected to be brokerage KYC or Persona. AML is expected to be brokerage compliance or Alloy. Which party performs which check is unresolved until provider research and legal review.
+Identity is expected to be brokerage KYC or Persona. AML is expected to be brokerage compliance or Alloy. Official research dated 2026-12-24 cites broker KYC models for Alpaca, DriveWealth, and Apex. Persona and Alloy wait unless the selected brokerage model or legal review requires company-run checks. Which party performs which check for this company still needs a selected broker and legal review.
 
 Until live onboarding is approved, the product must not collect a production KYC packet for the purpose of opening live accounts.
 

@@ -13,15 +13,15 @@ Scores are qualitative for planning: High, Medium, Low. They are not a formal re
 | K7 | Staff or agent unrestricted access to funds | High | Low if RBAC holds | Least privilege; audit; dual control | Security |
 | K8 | Strategy overfitting presented as expected results | High | Medium | Validation suite; separate backtest/paper/live; no profit promises | Research |
 | K9 | Unlicensed advice or automation | High | Medium | Mode gates; legal review | Chris / counsel |
-| K10 | Vendor ineligible or terms unknown | High | High until research lands | Pending official research; no purchase | Research |
-| K11 | Market data license does not allow customer display | High | Unknown | Pending official research | Research |
+| K10 | Vendor ineligible or terms unknown | High | Medium after cited research; eligibility still unconfirmed | Cited comparisons; no purchase; confirm eligibility in writing | Research |
+| K11 | Market data license does not allow customer display | High | Medium | Personal plans do not cover customer display; commercial license required before customer charts | Research |
 | K12 | Duplicate or invalid orders | High | Medium | Idempotency; validation | Engineering |
 | K13 | Withdrawal friction or locked principal reintroduced | High | Low if PRD holds | Explicit prohibited flows | Product |
 | K14 | Referral or community features affect funds or access | High | Medium if poorly designed | Invites cannot change rights | Product |
 | K15 | Secret or credential leak | High | Medium | Secret manager; no chat credentials | Security |
 | K16 | Reconciliation or backup not tested | Medium | Medium | Testing strategy; restore tests | Engineering |
 | K17 | Scope creep into crypto or options too early | Medium | Medium | ADR 0004 phasing | Product |
-| K18 | Paid infrastructure created without approval | Medium | Medium | Cost estimates unknown; purchase gate | Chris |
+| K18 | Paid infrastructure created without approval | Medium | Medium | Cited list prices where published; purchase gate | Chris |
 | K19 | Small-team dual control not feasible | Medium | High at start | Open question for Chris | Chris |
 | K20 | Public materials copy previous-organization claims | High | Low if docs followed | Historical labeling; marketing review | Product |
 | K21 | Kill switch missing or untested | High | Medium until built | Required control; tests | Engineering |

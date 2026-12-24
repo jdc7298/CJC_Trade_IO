@@ -53,7 +53,7 @@ Exact live cadence can change after broker research. The requirement is that cus
 
 ## Tooling
 
-Internal reconciliation is sufficient for the simulated MVP. Modern Treasury is a candidate to evaluate later. Pricing and fit are **pending official research**.
+Internal reconciliation is sufficient for the simulated MVP. Modern Treasury is a candidate to evaluate later for company operating payments. Official research dated 2026-12-24 marks Modern Treasury dollar pricing as not published. Modern Treasury must not hold or move customer investment funds.
 
 ## Customer statements
 

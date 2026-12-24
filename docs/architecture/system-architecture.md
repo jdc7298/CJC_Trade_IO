@@ -86,7 +86,7 @@ These service boundaries are the intended design. They may start as modules in f
 | Trading engine | QuantConnect LEAN | Proposed |
 | Brokerage | Alpaca Broker API preferred to evaluate; alternatives DriveWealth, Interactive Brokers, Apex Fintech Solutions, Tradier, others | Proposed evaluation; official comparison cited; not selected |
 | Market data | Massive and other licensed providers | Proposed evaluation; official comparison cited; not selected |
-| Charts | TradingView Lightweight Charts | Proposed; licensing **pending official research** |
+| Charts | TradingView Lightweight Charts | Proposed; Apache 2.0 with attribution required; not selected |
 | Billing | Stripe | Proposed, subject to approval |
 | Source control | GitHub | Proposed; repository already exists on GitHub |
 | Packaging | Docker | Proposed |
@@ -101,7 +101,7 @@ These service boundaries are the intended design. They may start as modules in f
 | Reconciliation tooling | Internal or Modern Treasury | Proposed evaluation |
 | Ledger | PostgreSQL or TigerBeetle | Proposed evaluation |
 
-Licensing, cost, security, scalability, reliability, complexity, and longevity must be evaluated before selection. Official provider facts are **pending official research**.
+Licensing, cost, security, scalability, reliability, complexity, and longevity must be evaluated before selection. Official provider research dated 2026-12-24 is cited in the provider comparisons. Unpublished prices stay unknown. No vendor is selected.
 
 ## Environments
 

@@ -7,7 +7,7 @@ Last updated: 2026-12-24.
 | Phase | Status | Notes |
 |---|---|---|
 | 1. Company and technical foundation | In progress | Initial architecture documentation written. Application scaffold is a separate workstream. |
-| 2. Financial data infrastructure | Not started | Provider facts pending official research |
+| 2. Financial data infrastructure | Not started | Provider research cited; implementation not started |
 | 3. Proprietary intelligence engine | Not started | Architecture documented |
 | 4. Simulated financial infrastructure | Not started | Architecture documented |
 | 5. Internal command center | Not started | Architecture documented |
@@ -31,7 +31,7 @@ Last updated: 2026-12-24.
 | AI intelligence engine | Done |
 | Brokerage comparison | Done; cited from official research dated 2026-12-24; no provider selected |
 | Market data comparison | Done; cited from official research dated 2026-12-24; no vendor selected |
-| Financial infrastructure | Done; brokerage inclusions cited where researched; other vendor facts pending |
+| Financial infrastructure | Done; cited from official research dated 2026-12-24; no vendor selected |
 | Account lifecycle | Done |
 | Money movement | Done |
 | Reconciliation | Done |
@@ -40,7 +40,7 @@ Last updated: 2026-12-24.
 | Threat model | Done |
 | Regulatory dependency register | Done |
 | Risk register | Done |
-| Cost estimates | Done; brokerage and market-data published figures cited; other costs unknown without cited prices |
+| Cost estimates | Done; brokerage, market-data, and financial-infrastructure published figures cited; unpublished prices remain unknown |
 | Roadmap | Done |
 | Backlog | Done |
 | Testing strategy | Done |
@@ -55,7 +55,6 @@ Application code is not part of this documentation change. Live trading remains 
 
 ## Next documentation updates
 
-- Replace the pending financial-infrastructure section when that official comparison document exists.
-- Keep the brokerage comparison aligned if later official research changes eligibility or pricing.
+- Keep provider comparisons aligned if later official research changes eligibility or pricing.
 - Record Chris's decisions on open questions.
 - Update this tracker when the application foundation lands.

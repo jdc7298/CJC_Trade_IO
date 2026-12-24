@@ -17,4 +17,4 @@ The architecture allows more asset classes without implementing them now.
 
 - Instrument schema includes later asset-class values that stay unused.
 - Options, crypto, futures, forex, and international equities are out of the first simulated MVP.
-- Market-data licensing must cover the initial U.S. equity and ETF use; vendor choice is pending official research.
+- Market-data licensing must cover the initial U.S. equity and ETF use. Official research dated 2026-12-24 is cited; no vendor is selected. Personal plans do not authorize customer-facing display.
