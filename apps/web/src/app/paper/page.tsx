@@ -43,7 +43,8 @@ export default function PaperPage() {
         <div>
           <h2 className="text-2xl font-semibold">Paper trading</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Paper orders fill at the latest synthetic mark. They are not live brokerage orders.
+            Paper orders fill at the latest synthetic mark. They are not live brokerage orders. This
+            is not live trading and not real money.
           </p>
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}

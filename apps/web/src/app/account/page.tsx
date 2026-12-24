@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { api, PaperAccount, PaperActivity, ReconciliationView } from "@/lib/api";
+import { formatChicagoTime } from "@/lib/format";
 
 export default function AccountPage() {
   const [account, setAccount] = useState<PaperAccount | null>(null);
@@ -61,8 +62,8 @@ export default function AccountPage() {
           <h2 className="text-2xl font-semibold">Account</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
             Simulated deposits and withdrawals change only the paper ledger. They are not bank or
-            brokerage transfers. There is no fee and no recruitment condition to withdraw simulated
-            cash.
+            brokerage transfers. This is not live trading and not real money. There is no fee and no
+            recruitment condition to withdraw simulated cash.
           </p>
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
@@ -99,9 +100,10 @@ export default function AccountPage() {
             <h3 className="font-semibold">Simulated history</h3>
             <p className="mt-2 text-sm text-[var(--warn)]">{activity.label}</p>
             <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
+              {activity.items.length === 0 ? <li>No simulated activity yet.</li> : null}
               {activity.items.map((item) => (
                 <li key={item.id}>
-                  {item.kind}: {item.memo}
+                  {formatChicagoTime(item.recorded_at)}: {item.kind} · {item.memo}
                 </li>
               ))}
             </ul>

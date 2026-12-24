@@ -2,21 +2,27 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { AllocationView, api, PaperStrategy } from "@/lib/api";
+import { AllocationView, api, PaperStrategy, ParticipationStatus } from "@/lib/api";
 
 const SESSION_DATE = "2026-12-23";
 
 export default function DailyPage() {
   const [strategies, setStrategies] = useState<PaperStrategy[]>([]);
   const [allocations, setAllocations] = useState<AllocationView[]>([]);
+  const [participation, setParticipation] = useState<ParticipationStatus | null>(null);
   const [capital, setCapital] = useState("1000");
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function load() {
-    const [strategyRows, allocationRows] = await Promise.all([api.strategies(), api.allocations()]);
+    const [strategyRows, allocationRows, participationValue] = await Promise.all([
+      api.strategies(),
+      api.allocations(),
+      api.participation(SESSION_DATE),
+    ]);
     setStrategies(strategyRows);
     setAllocations(allocationRows);
+    setParticipation(participationValue);
   }
 
   useEffect(() => {
@@ -37,6 +43,7 @@ export default function DailyPage() {
         risk_limit_fraction: "0.01",
       });
       setMessage("Simulated allocation recorded. This is not a transfer to the company.");
+      setError(null);
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Allocation failed");
@@ -55,6 +62,8 @@ export default function DailyPage() {
         authorized_amount: allocation.max_capital,
       });
       setMessage(result.label);
+      setError(null);
+      await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Opt-in failed");
     }
@@ -71,6 +80,8 @@ export default function DailyPage() {
         authorized_amount: allocation.max_capital,
       });
       setMessage(result.label);
+      setError(null);
+      await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Cancel failed");
     }
@@ -83,11 +94,32 @@ export default function DailyPage() {
           <h2 className="text-2xl font-semibold">Daily trading center</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
             Review a paper strategy, allocate simulated capital, and voluntarily opt in for the
-            sample session {SESSION_DATE}. Participation is optional. No guaranteed returns.
+            sample session {SESSION_DATE}. Participation is optional. This is not live trading and
+            not real money. No guaranteed returns.
           </p>
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
         {message ? <p className="text-[var(--accent)]">{message}</p> : null}
+        {participation ? (
+          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
+            <h3 className="font-semibold">Session status</h3>
+            <p className="mt-2 text-sm text-[var(--warn)]">{participation.label}</p>
+            {participation.items.length === 0 ? (
+              <p className="mt-2 text-sm text-[var(--muted)]">
+                No simulated allocation yet. Allocate paper capital before opting in.
+              </p>
+            ) : (
+              <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
+                {participation.items.map((item) => (
+                  <li key={item.allocation_id}>
+                    {item.opted_in ? "Opted in" : "Not opted in"}
+                    {item.authorized_amount ? ` · authorized ${item.authorized_amount}` : ""}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : null}
         {strategies.map((strategy) => (
           <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5" key={strategy.id}>
             <p className="text-sm text-[var(--warn)]">{strategy.label}</p>

@@ -21,7 +21,7 @@ from app.finance.ledger import (
 )
 from app.finance.portfolio import portfolio_view, submit_paper_order
 from app.finance.reconcile import reconcile_paper_account
-from app.finance.strategies import allocate, cancel_opt_in, list_paper_strategies, opt_in
+from app.finance.strategies import allocate, cancel_opt_in, list_paper_strategies, list_participation, opt_in
 from app.models import StrategyAllocation, User
 
 router = APIRouter(tags=["paper"])
@@ -247,6 +247,21 @@ def list_allocations(
         }
         for row in rows
     ]
+
+
+@router.get("/participation/{session_date}")
+def participation_status(
+    session_date: date,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_permission("paper.read_self")),
+) -> dict:
+    items = list_participation(db, user, session_date)
+    return {
+        "session_date": session_date.isoformat(),
+        "items": items,
+        "label": "SIMULATED PARTICIPATION STATUS — not a live trading session",
+        "live_trading_enabled": False,
+    }
 
 
 @router.post("/participation/{session_date}/opt-in")

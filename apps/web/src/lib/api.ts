@@ -131,6 +131,8 @@ export const api = {
   allocations: () => request<AllocationView[]>("/allocations"),
   allocate: (body: { strategy_version_id: string; max_capital: string; risk_limit_fraction: string }) =>
     request<AllocationView>("/allocations", { method: "POST", body: JSON.stringify(body) }),
+  participation: (sessionDate: string) =>
+    request<ParticipationStatus>(`/participation/${sessionDate}`),
   optIn: (sessionDate: string, body: { allocation_id: string; authorized_amount: string }) =>
     request<ParticipationView>(`/participation/${sessionDate}/opt-in`, {
       method: "POST",
@@ -279,6 +281,19 @@ export type ParticipationView = {
   opted_in: boolean;
   authorized_amount?: string;
   label: string;
+};
+
+export type ParticipationStatus = {
+  session_date: string;
+  label: string;
+  live_trading_enabled: boolean;
+  items: Array<{
+    allocation_id: string;
+    session_date: string;
+    opted_in: boolean;
+    authorized_amount: string | null;
+    label: string;
+  }>;
 };
 
 export type ReconciliationView = {

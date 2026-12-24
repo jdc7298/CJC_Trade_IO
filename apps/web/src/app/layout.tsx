@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "CJC Trade IO",
-  description: "Local Phase 1 foundation. Simulated data is labeled. Live trading is disabled.",
+  description: "Simulated tester environment. Paper balances are labeled. This is not live trading and not real money.",
 };
 
 export default function RootLayout({
@@ -26,8 +26,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <div className="border-b border-[var(--line)] bg-[#1a1408] px-4 py-2 text-center text-sm text-[var(--warn)]">
-          Simulated environment. Balances and prices are labeled and are not brokerage or live market
-          figures. Live brokerage and live trading are disabled.
+          Tester environment. This is not live trading and not real money. Paper balances and sample
+          prices are labeled. Live brokerage, deposits, and live orders are disabled.
         </div>
         {children}
       </body>

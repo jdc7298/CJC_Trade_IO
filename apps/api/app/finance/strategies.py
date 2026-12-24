@@ -121,6 +121,32 @@ def opt_in(db: Session, user: User, allocation_id: UUID, session_date: date, amo
     return day
 
 
+def list_participation(db: Session, user: User, session_date: date) -> list[dict]:
+    allocations = db.scalars(select(StrategyAllocation).where(StrategyAllocation.user_id == user.id)).all()
+    result = []
+    for allocation in allocations:
+        day = db.scalar(
+            select(ParticipationDay).where(
+                ParticipationDay.allocation_id == allocation.id,
+                ParticipationDay.session_date == session_date,
+            )
+        )
+        result.append(
+            {
+                "allocation_id": str(allocation.id),
+                "session_date": session_date.isoformat(),
+                "opted_in": bool(day.opted_in) if day is not None else False,
+                "authorized_amount": str(day.authorized_amount) if day is not None else None,
+                "label": (
+                    "VOLUNTARY SIMULATED OPT-IN — capital stays in the paper account"
+                    if day is not None and day.opted_in
+                    else "NOT OPTED IN — simulated participation is optional"
+                ),
+            }
+        )
+    return result
+
+
 def cancel_opt_in(db: Session, user: User, allocation_id: UUID, session_date: date) -> ParticipationDay:
     allocation = db.get(StrategyAllocation, allocation_id)
     if allocation is None or allocation.user_id != user.id:

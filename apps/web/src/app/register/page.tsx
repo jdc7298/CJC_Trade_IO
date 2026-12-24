@@ -32,6 +32,10 @@ export default function RegisterPage() {
     <AppShell>
       <div className="mx-auto max-w-md rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
         <h2 className="text-xl font-semibold">Create a local account</h2>
+        <p className="mt-2 text-sm text-[var(--warn)]">
+          New tester accounts receive labeled paper cash. This is not live trading and not real
+          money.
+        </p>
         <p className="mt-2 text-sm text-[var(--muted)]">
           New accounts receive the customer role. This is development authentication, not a
           production identity vendor.

@@ -106,6 +106,10 @@ def test_allocation_opt_in_and_cancel(client: TestClient, db_session):
     )
     assert opted.status_code == 200, opted.text
     assert opted.json()["opted_in"] is True
+    status = client.get(f"/participation/{session}", headers=headers)
+    assert status.status_code == 200, status.text
+    assert status.json()["live_trading_enabled"] is False
+    assert any(item["opted_in"] is True for item in status.json()["items"])
     cancelled = client.post(
         f"/participation/{session}/cancel",
         headers=headers,

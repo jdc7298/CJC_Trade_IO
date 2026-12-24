@@ -31,8 +31,11 @@ export default function LoginPage() {
     <AppShell>
       <div className="mx-auto max-w-md rounded-xl border border-[var(--line)] bg-[var(--card)] p-6">
         <h2 className="text-xl font-semibold">Log in</h2>
+        <p className="mt-2 text-sm text-[var(--warn)]">
+          Tester login for a simulated platform. This is not live trading and not real money.
+        </p>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          Local development accounts only. Seeded users: user@cjc.local and admin@cjc.local.
+          Local accounts only. Seeded tester: user@cjc.local / UserDev123!. Staff: admin@cjc.local.
         </p>
         <form className="mt-6 space-y-4" onSubmit={onSubmit}>
           <label className="block text-sm">
