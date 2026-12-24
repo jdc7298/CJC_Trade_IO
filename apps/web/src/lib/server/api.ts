@@ -55,11 +55,13 @@ import { Decimal } from "./money";
 import { hasPermission, permissionsFor } from "./roles";
 import { COOKIE_NAME, createAccessToken, decodeAccessToken, hashPassword, verifyPassword } from "./security";
 import { ensureUser, seedSimulatedTesterData } from "./seed";
+import { ensureSessionSecret } from "./session-secret";
 
 const ready = globalThis as unknown as { cjcSeeded?: Promise<void> };
 
 async function ensureReady() {
   await ensureSchema();
+  await ensureSessionSecret();
   ready.cjcSeeded ??= seedSimulatedTesterData().catch((error: unknown) => {
     ready.cjcSeeded = undefined;
     throw error;
