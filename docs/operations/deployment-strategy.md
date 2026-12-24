@@ -20,7 +20,7 @@ Coding tools may run the local environment. They must not deploy staging or prod
 ## Delivery path
 
 - GitHub for source control
-- GitHub Actions for CI: `api-tests` and `web-lint` now run on pull requests and on pushes to `main`
+- GitHub Actions for CI: `api-tests` and `web-lint` now run on pull requests and on pushes to `main`. After `develop` exists, the same checks run on pushes to `develop`. There is no deployment workflow.
 - Docker images (**proposed**)
 - AWS or alternative (**proposed**)
 - Sentry for errors (**proposed**)

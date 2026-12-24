@@ -50,7 +50,7 @@ Backtests used for paper eligibility must show that look-ahead and survivorship 
 
 ## Environments
 
-CI currently runs on every pull request and on pushes to `main`:
+CI currently runs on every pull request and on pushes to `main`. After `develop` exists, CI also runs on pushes to `develop`:
 
 - `api-tests`: API unit, auth, role, market-data, intelligence, simulated-balance, paper-finance, and staff tests
 - `web-lint`: Next.js lint and TypeScript check
