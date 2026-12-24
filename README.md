@@ -2,7 +2,9 @@
 
 Local simulated trading platform. This repository runs without paid services, live brokerage connections, real deposits, or live trading.
 
-Architecture and product documents live in [`docs/`](docs/README.md).
+Grok, ChatGPT, Codex, and other coding tools must follow [`AGENTS.md`](AGENTS.md) before changing this repository.
+
+Architecture and product documents live in [`docs/`](docs/README.md). Collaboration rules live in [`docs/operations/collaboration.md`](docs/operations/collaboration.md).
 
 ## What runs locally
 

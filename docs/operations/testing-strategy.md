@@ -50,7 +50,14 @@ Backtests used for paper eligibility must show that look-ahead and survivorship 
 
 ## Environments
 
-CI runs unit, contract, API, and financial safety tests on every pull request once the application exists. Staging repeats integration and end-to-end tests before a release candidate.
+CI currently runs on every pull request and on pushes to `main`:
+
+- `api-tests`: API unit, auth, role, market-data, intelligence, simulated-balance, paper-finance, and staff tests
+- `web-lint`: Next.js lint and TypeScript check
+
+A pull request is not ready while either check is failing. Staging, once it exists, repeats integration and end-to-end tests before a release candidate.
+
+See [collaboration.md](collaboration.md) for review and required-check rules.
 
 ## What is not tested as success
 

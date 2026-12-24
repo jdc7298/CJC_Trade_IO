@@ -2,18 +2,33 @@
 
 Last updated: 2026-12-24.
 
+`main` currently includes the merged simulated foundation through tester-ready customer web. Live trading, real deposits, paid market data, and paid AI remain disabled.
+
 ## Phase status
 
 | Phase | Status | Notes |
 |---|---|---|
-| 1. Company and technical foundation | In progress | Architecture docs imported. Local auth, roles, and labeled stubs exist on the foundation branch. |
-| 2. Financial data infrastructure | In progress | Synthetic labeled sample data, validation, storage, and basic indicators. No paid market-data contract. |
-| 3. Proprietary intelligence engine | In progress | Deterministic analysis and risk math; AI unavailable unless local mock; grounding rejects invented figures |
-| 4. Simulated financial infrastructure | In progress | Paper accounts, labeled simulated deposits/withdrawals, ledger, allocations, daily opt-in, portfolio, reconciliation |
-| 5. Internal command center | In progress | Staff strategy lifecycle, paper performance, risk and audit views; staff cannot move customer money or place live orders |
-| 6. Customer web and mobile platform | In progress | Tester-ready simulated web: login, labeled paper balances, daily opt-in, history, phone and tablet layouts, and disclosures that this is not live trading and not real money. Expo documented as next. |
+| 1. Company and technical foundation | In progress | Docs, local auth, roles, labeled stubs, CI, and the simulated web/API are on `main`. MFA, kill switch, versioned migrations, and GitHub `main` protection are still open. Shared-repo collaboration docs are the current process increment. |
+| 2. Financial data infrastructure | In progress | Synthetic labeled sample data, validation, storage, and basic indicators are on `main`. No paid market-data contract. |
+| 3. Proprietary intelligence engine | In progress | Deterministic analysis and risk math are on `main`. AI stays unavailable unless the local mock is enabled. Grounding rejects invented figures. |
+| 4. Simulated financial infrastructure | In progress | Paper accounts, labeled simulated deposits and withdrawals, ledger, allocations, daily opt-in, portfolio, and reconciliation are on `main`. |
+| 5. Internal command center | In progress | Staff strategy lifecycle, paper performance, risk, and audit views are on `main`. Staff cannot move customer money or place live orders. Scanner and backtesting records remain later. |
+| 6. Customer web and mobile platform | In progress | Tester-ready simulated web is on `main`: login, labeled paper balances, daily opt-in, history, and disclosures that this is not live trading and not real money. This increment adds phone and tablet layouts. Expo is documented as next. |
 | 7. Private beta and validation | Not started | Gated |
 | 8. Authorized commercial services | Not started | Gated |
+
+## Recent merges on `main`
+
+| PR | Result |
+|---|---|
+| [#2](https://github.com/jdc7298/CJC_Trade_IO/pull/2) | Phase 1 local foundation with auth, roles, and labeled stubs |
+| [#3](https://github.com/jdc7298/CJC_Trade_IO/pull/3) | Labeled synthetic market data foundation |
+| [#5](https://github.com/jdc7298/CJC_Trade_IO/pull/5) | Deterministic intelligence engines and grounded local AI mock |
+| [#6](https://github.com/jdc7298/CJC_Trade_IO/pull/6) | Simulated paper ledger, allocations, and reconciliation |
+| [#7](https://github.com/jdc7298/CJC_Trade_IO/pull/7) | Staff command center for paper strategy review |
+| [#8](https://github.com/jdc7298/CJC_Trade_IO/pull/8) | Tester-ready customer web |
+
+[#1](https://github.com/jdc7298/CJC_Trade_IO/pull/1) is still open. Its architecture documents were later imported onto `main` through the foundation merges. Do not treat PR 1 as the current source of truth without comparing it to `main`.
 
 ## Documentation checklist
 
@@ -24,10 +39,10 @@ Last updated: 2026-12-24.
 | Master PRD | Done |
 | Business model and revenue | Done |
 | System architecture | Done |
-| ADRs | Done |
-| Repository structure | Done |
-| Database schema and ER model | Done |
-| API architecture | Done |
+| ADRs | Done through 0010; 0011 records the shared-repo collaboration workflow |
+| Repository structure | Updated for the running app and the planned modular monorepo |
+| Database schema and ER model | Done; versioned migrations still planned |
+| API architecture | Done as design contract; running OpenAPI is served by the local API |
 | AI intelligence engine | Done |
 | Brokerage comparison | Done; cited from official research dated 2026-12-24; no provider selected |
 | Market data comparison | Done; cited from official research dated 2026-12-24; no vendor selected |
@@ -42,19 +57,22 @@ Last updated: 2026-12-24.
 | Risk register | Done |
 | Cost estimates | Done; brokerage, market-data, and financial-infrastructure published figures cited; unpublished prices remain unknown |
 | Roadmap | Done |
-| Backlog | Done |
-| Testing strategy | Done |
-| Deployment strategy | Done |
+| Backlog | Updated to current simulated-build reality |
+| Testing strategy | Done; CI currently runs `api-tests` and `web-lint` |
+| Deployment strategy | Done; nothing is deployed |
+| Collaboration workflow | Added: `AGENTS.md` and `docs/operations/collaboration.md` |
 | MVP acceptance criteria | Done |
 | Progress tracker | Done |
 | Historical practice label | Done |
+| GitHub `main` protection | Not applied; admin token was not available to the setup automation |
 
 ## Implementation
 
-Live trading, real deposits, paid market data, and paid AI remain disabled. Current simulated build uses synthetic sample bars labeled as not live market data.
+The current simulated build uses synthetic sample bars labeled as not live market data. Customer web and staff screens run from `apps/web`. The API runs from `apps/api`.
 
 ## Next documentation updates
 
 - Keep provider comparisons aligned if later official research changes eligibility or pricing.
 - Record Chris's decisions on open questions.
+- Record whether `main` protection and the optional `develop` branch have been created.
 - Update this tracker as each simulated increment lands.

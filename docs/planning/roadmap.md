@@ -6,7 +6,7 @@ The roadmap follows the approved development phases. Dates are not assigned. Liv
 
 Repo, requirements, architecture, database, auth, accounts, admin, roles, security, environments.
 
-This documentation set is the requirements and architecture portion. Application foundation is a separate workstream.
+The documentation set and the local foundation app are now in this repository. Remaining Phase 1 work includes MFA, kill switch, versioned migrations, GitHub `main` protection, and the shared-tool collaboration workflow.
 
 Exit: documented architecture, proposed stack evaluation underway, foundation app with auth, roles, and flags, live paths off.
 

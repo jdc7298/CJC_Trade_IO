@@ -2,61 +2,69 @@
 
 Priority is for the simulated company build. Live items stay listed so they are not forgotten, and they remain gated.
 
-## P0 — Foundation and safety
+Last updated: 2026-12-24, after the tester-ready customer web merge on `main`.
 
-1. Keep this documentation current with approved direction.
-2. Application foundation: auth, sessions, MFA hooks, roles, customer isolation. (Separate implementation workstream.)
-3. Feature flags with live brokerage, deposits, withdrawals, execution, and automation default off.
-4. Audit log for auth, roles, flags, and later financial actions.
+## Done in the current simulated build
+
+- Architecture and product documentation set
+- Local auth, customer and admin roles, and customer isolation checks
+- Live trading flag default off; live order routes refuse
+- Audit events for auth, roles, and staff actions
+- Mock brokerage, market-data, and AI adapters
+- Synthetic labeled market data, validation, storage, and basic indicators
+- Deterministic analysis and risk math; grounded local AI mock
+- Paper accounts, labeled simulated deposits and withdrawals, balanced ledger
+- Paper orders, portfolio, allocations, voluntary daily opt-in and cancel
+- Paper reconciliation
+- Staff strategy review, paper performance, participation, risk, and audit views
+- Tester-ready customer web: login, register, dashboard, research, charts, daily opt-in, paper trading, account history, disclosures
+
+## P0 — Foundation and safety still open
+
+1. Keep documentation current with approved direction and landed code.
+2. Shared-repo collaboration workflow: `AGENTS.md`, branch prefixes, pull request rules. GitHub `main` protection still needs a repository admin to turn it on.
+3. MFA enrollment and challenge for staff and sensitive customer actions.
+4. Broader feature-flag surface beyond `LIVE_TRADING_ENABLED`, with live brokerage, deposits, withdrawals, execution, and automation default off.
 5. Kill switch design and tests.
-6. Mock brokerage, market-data, and AI adapters.
+6. Versioned database migrations in `db/migrations`. Current local startup still uses `create_all`.
 
-## P1 — Data and intelligence
+## P1 — Data and intelligence still open
 
-7. Instrument master for U.S. stocks and ETFs.
-8. Market data ingest from mock data, then licensed development data when approved.
-9. Deterministic indicators and unavailable-data handling.
-10. Research artifact store and customer assistant with grounding checks.
-11. Prompt-injection tests.
+7. Instrument master expansion beyond the current synthetic universe, still U.S. stocks and ETFs.
+8. Licensed development market data, only when Chris approves a vendor account.
+9. Research artifact store beyond the current grounded ask path.
+10. Prompt-injection tests.
 
-## P2 — Simulated money and participation
+## P2 — Simulated money and participation still open
 
-12. Paper account and labeled simulated balances.
-13. Simulated deposits and withdrawals.
-14. Balanced paper ledger.
-15. Paper orders, fills, positions, realized and unrealized P&L.
-16. Strategy library with paper-eligible versions.
-17. Allocation, risk limits, voluntary daily opt-in, and cancel.
-18. History and portfolio views.
-19. Paper reconciliation and break workflow.
+11. Remaining MVP gaps against [mvp-acceptance-criteria.md](mvp-acceptance-criteria.md), including MFA and kill switch.
+12. Policy numbers for daily participation cutoff, min/max allocation, and cancellation window, after Chris approves them.
 
-## P3 — Staff desk
+## P3 — Staff desk still open
 
-20. Participation blotter.
-21. Strategy approval and suspension.
-22. Risk monitor and exposure.
-23. Reconciliation console.
-24. Compliance and audit views.
-25. Backtesting job records with validation metrics.
+13. Scanner, backtesting job records, and fuller compliance console.
+14. Dual-control rule if author and approver cannot be separated.
 
 ## P4 — Customer platform completeness
 
-26. Dashboard, watchlists, alerts, journal, education, community invites with no economic rights.
-27. Subscription entitlement model, without live charges until billing is approved.
-28. Mobile client after web flows are stable.
-29. Options analytics and simulated options after foundation validation.
+15. Watchlists, alerts, journal, education beyond the placeholder, community invites with no economic rights.
+16. Subscription entitlement model, without live charges until billing is approved.
+17. Mobile client after web flows are stable. Another increment owns the Expo foundation; do not start a second mobile app.
+18. Mobile tester layout fixes belong on that mobile increment's branch, not on unrelated branches.
+19. Options analytics and simulated options after foundation validation.
+20. Split toward the modular monorepo in [../architecture/repository-structure.md](../architecture/repository-structure.md), one safe extraction at a time.
 
 ## P5 — Gated commercial work
 
-30. Official provider selection package.
-31. Brokerage sandbox integration, if approved.
-32. KYC/AML onboarding, if approved.
-33. Live funding and withdrawals, if approved.
-34. Live manual orders, if approved.
-35. AI-assisted live proposals, if regulation allows.
-36. Automated execution, if approved.
-37. Managed services, only after registrations exist.
-38. Paid referral program, only after legal review.
+21. Official provider selection package.
+22. Brokerage sandbox integration, if approved.
+23. KYC/AML onboarding, if approved.
+24. Live funding and withdrawals, if approved.
+25. Live manual orders, if approved.
+26. AI-assisted live proposals, if regulation allows.
+27. Automated execution, if approved.
+28. Managed services, only after registrations exist.
+29. Paid referral program, only after legal review.
 
 ## Explicitly not on the backlog
 
