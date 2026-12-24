@@ -86,3 +86,5 @@ API health check: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
 ## Out of scope until Chris approves
 
 Live brokerage, real deposits and withdrawals, paid market data, paid AI providers, Redis, cloud deployment, and production financial services are not included.
+
+Customer web routes include dashboard, research, charts, daily participation, paper trading, education placeholder, and simulated account withdrawals. Charts use TradingView Lightweight Charts (Apache 2.0) with attribution. The Expo mobile foundation is documented as next in `docs/planning/mobile-next.md`.

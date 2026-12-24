@@ -2,20 +2,22 @@
 
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { AccountOverview, api, MarketQuote, ProviderStatus } from "@/lib/api";
+import { AccountOverview, api, MarketQuote, PortfolioView, ProviderStatus } from "@/lib/api";
 
 export default function DashboardPage() {
   const [account, setAccount] = useState<AccountOverview | null>(null);
   const [providers, setProviders] = useState<ProviderStatus[]>([]);
   const [quote, setQuote] = useState<MarketQuote | null>(null);
+  const [portfolio, setPortfolio] = useState<PortfolioView | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([api.account(), api.providers(), api.quote("SPY")])
-      .then(([accountValue, providerValue, quoteValue]) => {
+    Promise.all([api.account(), api.providers(), api.quote("SPY"), api.portfolio()])
+      .then(([accountValue, providerValue, quoteValue, portfolioValue]) => {
         setAccount(accountValue);
         setProviders(providerValue);
         setQuote(quoteValue);
+        setPortfolio(portfolioValue);
       })
       .catch((err: Error) => setError(err.message));
   }, []);
@@ -26,7 +28,7 @@ export default function DashboardPage() {
         <div>
           <h2 className="text-2xl font-semibold">Dashboard</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            This screen shows local account status and labeled sample market data. Nothing here is a
+            Simulated account, labeled sample market data, and paper portfolio. Nothing here is a
             live brokerage balance or a live market quote.
           </p>
         </div>
@@ -45,6 +47,15 @@ export default function DashboardPage() {
               <div>Brokerage connected: {account.brokerage_connected ? "yes" : "no"}</div>
               <div>Live trading: {account.live_trading_enabled ? "enabled" : "disabled"}</div>
             </dl>
+          </section>
+        ) : null}
+        {portfolio ? (
+          <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
+            <p className="text-sm text-[var(--warn)]">{portfolio.label}</p>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Simulated equity {portfolio.equity} · unrealized P&amp;L {portfolio.unrealized_pnl} ·
+              realized P&amp;L {portfolio.realized_pnl}
+            </p>
           </section>
         ) : null}
         {quote ? (

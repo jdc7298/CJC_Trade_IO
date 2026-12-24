@@ -26,8 +26,8 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <div className="border-b border-[var(--line)] bg-[#1a1408] px-4 py-2 text-center text-sm text-[var(--warn)]">
-          Development foundation. Simulated balances are labeled and are not brokerage balances.
-          Live brokerage and live trading are disabled.
+          Simulated environment. Balances and prices are labeled and are not brokerage or live market
+          figures. Live brokerage and live trading are disabled.
         </div>
         {children}
       </body>
