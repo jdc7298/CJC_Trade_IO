@@ -17,8 +17,12 @@ export function published(): boolean {
   return (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 }
 
-export function usesPersistedSessionSecret(): boolean {
+export function hostedRuntime(): boolean {
   return published() || process.env.APP_ENV === "production";
+}
+
+export function usesPersistedSessionSecret(): boolean {
+  return hostedRuntime();
 }
 
 export function localJwtSecret(): string {
@@ -38,19 +42,30 @@ export function getConfig(): AppConfig {
   if (process.env.AI_PROVIDER && !["stub", "local_mock"].includes(process.env.AI_PROVIDER)) {
     throw new Error("AI_PROVIDER must be stub or local_mock. Paid AI providers are not enabled.");
   }
+  const hosted = hostedRuntime();
   return {
     appEnv: process.env.APP_ENV?.trim() || (published() ? "hosted-simulated" : "development"),
     jwtExpireMinutes: Number(process.env.JWT_EXPIRE_MINUTES ?? "480"),
     cookieSecure:
       (process.env.COOKIE_SECURE ?? "").toLowerCase() === "true" || published(),
-    seedOnStartup: (process.env.SEED_ON_STARTUP ?? "true").toLowerCase() !== "false",
+    seedOnStartup: !hosted && (process.env.SEED_ON_STARTUP ?? "true").toLowerCase() !== "false",
     liveTradingEnabled: false,
     aiProvider,
-    seedAdminEmail: process.env.SEED_ADMIN_EMAIL?.trim() || "admin@cjc.local",
-    seedAdminPassword: process.env.SEED_ADMIN_PASSWORD || "AdminDev123!",
-    seedUserEmail: process.env.SEED_USER_EMAIL?.trim() || "user@cjc.local",
-    seedUserPassword: process.env.SEED_USER_PASSWORD || "UserDev123!",
+    seedAdminEmail: hosted ? "" : process.env.SEED_ADMIN_EMAIL?.trim() || "",
+    seedAdminPassword: hosted ? "" : process.env.SEED_ADMIN_PASSWORD || "",
+    seedUserEmail: hosted ? "" : process.env.SEED_USER_EMAIL?.trim() || "",
+    seedUserPassword: hosted ? "" : process.env.SEED_USER_PASSWORD || "",
   };
+}
+
+export function localSeedAccountsConfigured(settings: AppConfig): boolean {
+  return Boolean(
+    settings.seedOnStartup &&
+      settings.seedAdminEmail &&
+      settings.seedAdminPassword &&
+      settings.seedUserEmail &&
+      settings.seedUserPassword,
+  );
 }
 
 export function normalizeDatabaseUrl(raw: string): string {

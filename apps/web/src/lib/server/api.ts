@@ -1,4 +1,4 @@
-import { getConfig } from "./config";
+import { getConfig, localSeedAccountsConfigured } from "./config";
 import { asIso, ensureSchema, query } from "./db";
 import {
   allocate,
@@ -54,7 +54,7 @@ import {
 import { Decimal } from "./money";
 import { hasPermission, permissionsFor } from "./roles";
 import { COOKIE_NAME, createAccessToken, decodeAccessToken, hashPassword, verifyPassword } from "./security";
-import { ensureUser, seedSimulatedTesterData } from "./seed";
+import { seedLocalAccounts, seedSimulatedTesterData } from "./seed";
 import { ensureSessionSecret } from "./session-secret";
 
 const ready = globalThis as unknown as { cjcSeeded?: Promise<void> };
@@ -216,12 +216,11 @@ export async function handleApi(request: Request, pathParts: string[]): Promise<
     }
 
     if (method === "POST" && path === "/auth/dev/seed") {
-      if (!["development", "test"].includes(getConfig().appEnv)) {
+      const settings = getConfig();
+      if (!["development", "test"].includes(settings.appEnv) || !localSeedAccountsConfigured(settings)) {
         throw new ApiError(404, "Not found");
       }
-      const settings = getConfig();
-      await ensureUser(settings.seedAdminEmail, settings.seedAdminPassword, "Local Admin", "admin");
-      await ensureUser(settings.seedUserEmail, settings.seedUserPassword, "Local User", "customer");
+      await seedLocalAccounts();
       return json({ status: "seeded" });
     }
 
