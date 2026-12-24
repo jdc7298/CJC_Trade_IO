@@ -77,15 +77,17 @@ def test_live_orders_are_disabled(client: TestClient):
     assert "disabled" in response.json()["detail"].lower()
 
 
-def test_market_data_stub_is_unavailable_not_live(client: TestClient):
+def test_market_data_quote_is_synthetic_not_live(client: TestClient):
     headers = auth_header(client, "user@cjc.local", "UserDev123!")
     response = client.get("/providers/market-data/quote?symbol=SPY", headers=headers)
     assert response.status_code == 200
     body = response.json()
     assert body["is_live_market_data"] is False
-    assert body["source"] == "unavailable"
-    assert body["last"] is None
-    assert "unavailable" in body["label"].lower()
+    assert body["source"] == "synthetic"
+    assert body["last"] is not None
+    assert body["is_mock"] is True
+    assert "synthetic" in body["label"].lower()
+    assert "not live" in body["label"].lower()
 
 
 def test_ai_stub_is_unavailable(client: TestClient):

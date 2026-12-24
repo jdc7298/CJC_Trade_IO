@@ -41,6 +41,8 @@ export type MarketQuote = {
   is_live_market_data: boolean;
   symbol: string;
   last: string | null;
+  as_of?: string | null;
+  is_mock?: boolean;
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
