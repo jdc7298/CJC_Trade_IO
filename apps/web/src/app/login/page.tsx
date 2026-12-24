@@ -67,7 +67,7 @@ export default function LoginPage() {
         </form>
         <p className="mt-4 text-sm text-[var(--muted)]">
           Need an account?{" "}
-          <Link className="inline-flex min-h-11 items-center" href="/register">
+          <Link className="inline-flex min-h-11 items-center text-[var(--accent)]" href="/register">
             Register
           </Link>
         </p>

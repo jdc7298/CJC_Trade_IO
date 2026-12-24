@@ -81,7 +81,7 @@ export default function RegisterPage() {
         </form>
         <p className="mt-4 text-sm text-[var(--muted)]">
           Already registered?{" "}
-          <Link className="inline-flex min-h-11 items-center" href="/login">
+          <Link className="inline-flex min-h-11 items-center text-[var(--accent)]" href="/login">
             Log in
           </Link>
         </p>

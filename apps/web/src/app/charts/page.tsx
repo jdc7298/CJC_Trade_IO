@@ -24,22 +24,22 @@ export default function ChartsPage() {
     }
     const chart = createChart(containerRef.current, {
       layout: {
-        background: { type: ColorType.Solid, color: "#121a2b" },
-        textColor: "#e8eef8",
+        background: { type: ColorType.Solid, color: "#ffffff" },
+        textColor: "#1f2933",
       },
       grid: {
-        vertLines: { color: "#243049" },
-        horzLines: { color: "#243049" },
+        vertLines: { color: "#d5dbe3" },
+        horzLines: { color: "#d5dbe3" },
       },
       width: containerRef.current.clientWidth,
       height: 360,
     });
     const series = chart.addSeries(CandlestickSeries, {
-      upColor: "#3dd6c6",
-      downColor: "#f07178",
+      upColor: "#2563eb",
+      downColor: "#c2414a",
       borderVisible: false,
-      wickUpColor: "#3dd6c6",
-      wickDownColor: "#f07178",
+      wickUpColor: "#2563eb",
+      wickDownColor: "#c2414a",
     });
     series.setData(
       bars.map((bar) => ({
