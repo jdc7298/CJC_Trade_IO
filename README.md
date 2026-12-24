@@ -1,8 +1,8 @@
 # CJC_Trade_IO
 
-Local Phase 1 technical foundation. This repository runs without paid services, live brokerage connections, deposits, or live trading.
+Local simulated trading platform. This repository runs without paid services, live brokerage connections, real deposits, or live trading.
 
-Architecture and product documents belong in `docs/` and are maintained separately from this application foundation.
+Architecture and product documents live in [`docs/`](docs/README.md).
 
 ## What runs locally
 
@@ -11,9 +11,9 @@ Architecture and product documents belong in `docs/` and are maintained separate
 - PostgreSQL for development and tests
 - Local email/password authentication with hashed passwords
 - Customer and admin roles
-- Stub interfaces for brokerage, market data, and AI
+- Provider-independent interfaces for brokerage, market data, and AI
 
-Stub brokerage balances are labeled `SIMULATED BALANCE — not a brokerage balance`. Market data and AI stubs return unavailable results. Live orders are rejected.
+Simulated balances are labeled `SIMULATED BALANCE — not a brokerage balance`. Market data in this build is **synthetic sample data**, labeled as not live and not licensed customer-display data. AI stays unavailable unless a local mock is enabled. Live orders are rejected.
 
 ## Prerequisites
 
@@ -83,8 +83,6 @@ API health check: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
 ./scripts/run-tests.sh
 ```
 
-The tests cover authentication, role checks, and the rule that simulated balances stay labeled and cannot be presented as brokerage balances.
+## Out of scope until Chris approves
 
-## Out of scope for this foundation
-
-Live brokerage, deposits, withdrawals, paid market data, paid AI providers, Redis, mobile apps, and cloud deployment are not included.
+Live brokerage, real deposits and withdrawals, paid market data, paid AI providers, Redis, cloud deployment, and production financial services are not included.

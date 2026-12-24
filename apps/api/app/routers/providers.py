@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
+from sqlalchemy.orm import Session
+
+from app.db import get_db
 from app.deps import require_permission
 from app.models import User
 from app.providers.ai import get_ai_provider
@@ -28,12 +31,13 @@ def provider_status(user: User = Depends(require_permission("providers.read"))) 
 @router.get("/market-data/quote", response_model=MarketQuoteView)
 def market_quote(
     symbol: str = "SPY",
+    db: Session = Depends(get_db),
     user: User = Depends(require_permission("providers.read")),
 ) -> MarketQuoteView:
     del user
-    quote = get_market_data_provider().get_quote(symbol)
+    quote = get_market_data_provider().get_quote(symbol, db)
     if quote.is_live_market_data:
-        raise RuntimeError("Stub market data cannot be marked live.")
+        raise RuntimeError("Market data cannot be marked live in this build.")
     return quote
 
 

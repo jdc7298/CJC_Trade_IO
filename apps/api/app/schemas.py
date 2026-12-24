@@ -85,6 +85,46 @@ class MarketQuoteView(BaseModel):
     is_live_market_data: bool
     symbol: str
     last: str | None = None
+    as_of: str | None = None
+    is_mock: bool = False
+
+
+class InstrumentView(BaseModel):
+    symbol: str
+    name: str
+    asset_class: str
+    status: str
+    label: str
+    is_live_market_data: bool = False
+
+
+class MarketBarView(BaseModel):
+    session_date: str
+    open: str
+    high: str
+    low: str
+    close: str
+    volume: int
+    source: str
+    is_mock: bool
+    label: str
+    is_live_market_data: bool = False
+
+
+class IndicatorSnapshotView(BaseModel):
+    symbol: str
+    label: str
+    is_live_market_data: bool = False
+    source: str
+    sma_20: str | None = None
+    sma_50: str | None = None
+    ema_12: str | None = None
+    ema_26: str | None = None
+    rsi_14: str | None = None
+    macd: str | None = None
+    macd_signal: str | None = None
+    macd_histogram: str | None = None
+    available: bool
 
 
 class AICompletionView(BaseModel):

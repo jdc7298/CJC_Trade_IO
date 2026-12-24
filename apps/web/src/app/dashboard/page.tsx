@@ -26,7 +26,7 @@ export default function DashboardPage() {
         <div>
           <h2 className="text-2xl font-semibold">Dashboard</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            This screen shows local account status and stub provider results. Nothing here is a
+            This screen shows local account status and labeled sample market data. Nothing here is a
             live brokerage balance or a live market quote.
           </p>
         </div>
@@ -49,10 +49,11 @@ export default function DashboardPage() {
         ) : null}
         {quote ? (
           <section className="rounded-xl border border-[var(--line)] bg-[var(--card)] p-5">
-            <h3 className="font-semibold">Market data stub</h3>
+            <h3 className="font-semibold">Market data</h3>
             <p className="mt-2 text-sm text-[var(--warn)]">{quote.label}</p>
             <p className="mt-2 text-sm text-[var(--muted)]">
               {quote.symbol}: {quote.last ?? "no price"} · live={String(quote.is_live_market_data)}
+              {quote.as_of ? ` · as of ${quote.as_of}` : ""}
             </p>
           </section>
         ) : null}

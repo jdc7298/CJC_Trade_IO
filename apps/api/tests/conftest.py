@@ -16,6 +16,7 @@ from sqlalchemy import text
 from app.config import get_settings
 from app.db import Base, SessionLocal, engine, init_db
 from app.main import app
+from app.market.store import ingest_synthetic_bars
 from app.models import User
 from app.roles import Role
 from app.seed import ensure_user
@@ -28,7 +29,12 @@ def reset_database():
     init_db()
     db = SessionLocal()
     try:
-        db.execute(text("TRUNCATE audit_events, simulated_accounts, users RESTART IDENTITY CASCADE"))
+        db.execute(
+            text(
+                "TRUNCATE market_bars, instruments, audit_events, simulated_accounts, users "
+                "RESTART IDENTITY CASCADE"
+            )
+        )
         db.commit()
         ensure_user(
             db,
@@ -44,13 +50,19 @@ def reset_database():
             display_name="Local User",
             role=Role.CUSTOMER,
         )
+        ingest_synthetic_bars(db)
         db.commit()
     finally:
         db.close()
     yield
     db = SessionLocal()
     try:
-        db.execute(text("TRUNCATE audit_events, simulated_accounts, users RESTART IDENTITY CASCADE"))
+        db.execute(
+            text(
+                "TRUNCATE market_bars, instruments, audit_events, simulated_accounts, users "
+                "RESTART IDENTITY CASCADE"
+            )
+        )
         db.commit()
     finally:
         db.close()
