@@ -1,159 +1,210 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { AllocationView, api, PaperStrategy, ParticipationStatus } from "@/lib/api";
-
-const SESSION_DATE = "2026-12-23";
+import {
+  api,
+  MarketOverview,
+  PaperAccount,
+  PracticeSession,
+  PracticeStatus,
+  TechnicalAnalysis,
+} from "@/lib/api";
 
 export default function DailyPage() {
-  const [strategies, setStrategies] = useState<PaperStrategy[]>([]);
-  const [allocations, setAllocations] = useState<AllocationView[]>([]);
-  const [participation, setParticipation] = useState<ParticipationStatus | null>(null);
-  const [capital, setCapital] = useState("1000");
+  const [session, setSession] = useState<PracticeSession | null>(null);
+  const [overview, setOverview] = useState<MarketOverview | null>(null);
+  const [analysis, setAnalysis] = useState<TechnicalAnalysis | null>(null);
+  const [account, setAccount] = useState<PaperAccount | null>(null);
+  const [practice, setPractice] = useState<PracticeStatus | null>(null);
+  const [symbol, setSymbol] = useState("SPY");
+  const [justJoined, setJustJoined] = useState(false);
+  const [ready, setReady] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function load() {
-    const [strategyRows, allocationRows, participationValue] = await Promise.all([
-      api.strategies(),
-      api.allocations(),
-      api.participation(SESSION_DATE),
+  async function loadTrends(nextSymbol: string) {
+    const [overviewValue, analysisValue] = await Promise.all([
+      api.marketOverview(),
+      api.analysis(nextSymbol),
     ]);
-    setStrategies(strategyRows);
-    setAllocations(allocationRows);
-    setParticipation(participationValue);
+    setOverview(overviewValue);
+    setAnalysis(analysisValue);
+  }
+
+  async function load() {
+    const sessionValue = await api.practiceSession();
+    setSession(sessionValue);
+    await loadTrends(symbol);
+    const practiceValue = await api.practiceStatus(sessionValue.session_date);
+    if (practiceValue.status === "pending") {
+      const resultValue = await api.practiceResult(sessionValue.session_date);
+      setPractice(resultValue);
+      setJustJoined(false);
+    } else {
+      setPractice(practiceValue);
+    }
+    setAccount(await api.paperAccount());
+    setReady(true);
   }
 
   useEffect(() => {
     load().catch((err: Error) => setError(err.message));
+    // Load once on first visit. Later trend taps call loadTrends directly.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function onAllocate(event: FormEvent) {
-    event.preventDefault();
-    const versionId = strategies[0]?.version_id;
-    if (!versionId) {
-      setError("No paper-eligible strategy is published.");
+  async function onJoin() {
+    if (!session) {
       return;
     }
     try {
-      await api.allocate({
-        strategy_version_id: versionId,
-        max_capital: capital,
-        risk_limit_fraction: "0.01",
-      });
-      setMessage("Simulated allocation recorded. This is not a transfer to the company.");
+      const result = await api.joinPractice(session.session_date);
+      setPractice(result);
+      setJustJoined(true);
+      setMessage(result.join_label);
       setError(null);
-      await load();
+      setAccount(await api.paperAccount());
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Allocation failed");
-    }
-  }
-
-  async function onOptIn() {
-    const allocation = allocations[0];
-    if (!allocation) {
-      setError("Allocate simulated capital first.");
-      return;
-    }
-    try {
-      const result = await api.optIn(SESSION_DATE, {
-        allocation_id: allocation.id,
-        authorized_amount: allocation.max_capital,
-      });
-      setMessage(result.label);
-      setError(null);
-      await load();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Opt-in failed");
+      setError(err instanceof Error ? err.message : "Join failed");
     }
   }
 
   async function onCancel() {
-    const allocation = allocations[0];
-    if (!allocation) {
+    if (!session || !practice?.allocation_id) {
       return;
     }
     try {
-      const result = await api.cancelOptIn(SESSION_DATE, {
-        allocation_id: allocation.id,
-        authorized_amount: allocation.max_capital,
+      await api.cancelOptIn(session.session_date, {
+        allocation_id: practice.allocation_id,
+        authorized_amount: practice.authorized_amount ?? practice.practice_amount,
       });
-      setMessage(result.label);
+      const next = await api.practiceStatus(session.session_date);
+      setPractice(next);
+      setJustJoined(false);
+      setMessage(next.label);
       setError(null);
-      await load();
+      setAccount(await api.paperAccount());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Cancel failed");
     }
   }
 
+  const pending = justJoined || practice?.status === "pending";
+  const settled = practice?.status === "settled" && practice.result;
+
   return (
     <AppShell>
       <div className="space-y-6">
         <div>
-          <h2 className="text-2xl font-semibold">Daily trading center</h2>
+          <h2 className="text-2xl font-semibold">Stocks, trends, and today’s practice trade</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Review a paper strategy, allocate simulated capital, and voluntarily opt in for the
-            sample session {SESSION_DATE}. Participation is optional. This is not live trading and
-            not real money. No guaranteed returns.
+            Look at sample stocks and trends, then tap once if you want to join today’s practice
+            trade. That tap is you saying you want to participate today. Come back later to see the
+            practice result. This is simulated, not live trading, and not real money.
           </p>
         </div>
         {error ? <p className="text-[var(--danger)]">{error}</p> : null}
         {message ? <p className="text-[var(--accent)]">{message}</p> : null}
-        {participation ? (
+        {!practice && !error ? (
+          <p className="text-sm text-[var(--muted)]">Loading sample stocks, trends, and your practice balance.</p>
+        ) : null}
+
+        {overview ? <p className="text-sm text-[var(--warn)] wrap-text">{overview.label}</p> : null}
+        <div className="flex flex-wrap gap-2">
+          {overview?.instruments.map((instrument) => (
+            <button
+              className={`btn text-sm ${
+                symbol === instrument.symbol ? "border border-[var(--accent)]" : "btn-secondary"
+              }`}
+              key={instrument.symbol}
+              onClick={() => {
+                setSymbol(instrument.symbol);
+                loadTrends(instrument.symbol).catch((err: Error) => setError(err.message));
+              }}
+              type="button"
+            >
+              {instrument.symbol} {instrument.quote.last ?? "—"}
+            </button>
+          ))}
+        </div>
+        {analysis ? (
           <section className="card">
-            <h3 className="font-semibold">Session status</h3>
-            <p className="mt-2 text-sm text-[var(--warn)] wrap-text">{participation.label}</p>
-            {participation.items.length === 0 ? (
-              <p className="mt-2 text-sm text-[var(--muted)]">
-                No simulated allocation yet. Allocate paper capital before opting in.
-              </p>
-            ) : (
-              <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
-                {participation.items.map((item) => (
-                  <li key={item.allocation_id}>
-                    {item.opted_in ? "Opted in" : "Not opted in"}
-                    {item.authorized_amount ? ` · authorized ${item.authorized_amount}` : ""}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <h3 className="font-semibold">{analysis.symbol} trend</h3>
+            <p className="mt-2 text-sm text-[var(--warn)] wrap-text">{analysis.label}</p>
+            <p className="mt-2 text-sm text-[var(--muted)] wrap-text">
+              Last synthetic close {analysis.last_close} · trend {analysis.trend} · RSI {analysis.rsi_state}
+            </p>
+            <p className="mt-2 text-sm text-[var(--muted)]">{analysis.disclaimer}</p>
+            <p className="mt-3 text-sm">
+              <Link className="text-[var(--accent)]" href="/charts">
+                Open charts
+              </Link>
+              {" · "}
+              <Link className="text-[var(--accent)]" href="/research">
+                Open research
+              </Link>
+            </p>
           </section>
         ) : null}
-        {strategies.map((strategy) => (
-          <section className="card" key={strategy.id}>
-            <p className="text-sm text-[var(--warn)] wrap-text">{strategy.label}</p>
-            <h3 className="mt-2 font-semibold">{strategy.name}</h3>
-            <p className="mt-2 text-sm text-[var(--muted)]">{strategy.description}</p>
-            <p className="mt-2 text-sm text-[var(--muted)]">{strategy.disclaimer}</p>
+
+        {account ? (
+          <section className="card">
+            <h3 className="font-semibold">Your practice balance</h3>
+            <p className="mt-2 text-sm text-[var(--warn)] wrap-text">{account.balance.label}</p>
+            <p className="mt-3 text-3xl font-semibold wrap-text">
+              {account.balance.cash_usd ?? "—"} {account.balance.currency}
+            </p>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              This simulated cash stays in your own paper account. It is not pooled into a company
+              main account.
+            </p>
           </section>
-        ))}
-        <form className="flex flex-col gap-3 sm:flex-row" onSubmit={onAllocate}>
-          <input
-            className="field sm:max-w-40"
-            inputMode="decimal"
-            value={capital}
-            onChange={(event) => setCapital(event.target.value)}
-          />
-          <button className="btn btn-primary w-full whitespace-nowrap sm:w-auto" type="submit">
-            Allocate simulated capital
-          </button>
-        </form>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <button className="btn btn-secondary w-full sm:w-auto" onClick={onOptIn} type="button">
-            Opt in for session
-          </button>
-          <button className="btn btn-secondary w-full sm:w-auto" onClick={onCancel} type="button">
-            Cancel opt-in
-          </button>
-        </div>
-        <ul className="text-sm text-[var(--muted)]">
-          {allocations.map((allocation) => (
-            <li className="wrap-text" key={allocation.id}>
-              {allocation.label}: {allocation.max_capital}
-            </li>
-          ))}
-        </ul>
+        ) : null}
+
+        <section className="card space-y-4">
+          <h3 className="font-semibold">Join today’s practice trade</h3>
+          {session ? (
+            <p className="text-sm text-[var(--warn)] wrap-text">
+              {session.label}. Sample session {session.session_date}. Practice amount{" "}
+              {session.practice_amount} simulated dollars from your own balance.
+            </p>
+          ) : null}
+          {session ? <p className="text-sm text-[var(--muted)]">{session.disclaimer}</p> : null}
+          {practice ? <p className="text-sm text-[var(--warn)] wrap-text">{practice.label}</p> : null}
+          {practice ? <p className="text-sm text-[var(--muted)]">{practice.disclaimer}</p> : null}
+
+          {pending ? (
+            <p className="text-sm text-[var(--muted)]">
+              You joined this sample session. Come back later to see the practice result of that day.
+            </p>
+          ) : null}
+
+          {settled && practice.result ? (
+            <dl className="grid gap-2 text-sm text-[var(--muted)] sm:grid-cols-2">
+              <div>Symbol: {practice.result.symbol}</div>
+              <div>Quantity: {practice.result.quantity}</div>
+              <div>Sample open: {practice.result.entry_price}</div>
+              <div>Sample close: {practice.result.exit_price}</div>
+              <div className="sm:col-span-2 wrap-text">
+                Practice result: {practice.result.practice_pnl} simulated dollars
+              </div>
+              <div className="sm:col-span-2 wrap-text">{practice.result.label}</div>
+            </dl>
+          ) : null}
+
+          {ready && practice && !practice.joined && practice.status !== "settled" ? (
+            <button className="btn btn-primary w-full sm:w-auto" onClick={onJoin} type="button">
+              Join today’s practice trade
+            </button>
+          ) : null}
+          {practice?.status === "pending" || justJoined ? (
+            <button className="btn btn-secondary w-full sm:w-auto" onClick={onCancel} type="button">
+              Cancel today’s join
+            </button>
+          ) : null}
+        </section>
       </div>
     </AppShell>
   );

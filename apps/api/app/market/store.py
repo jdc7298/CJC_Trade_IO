@@ -93,5 +93,18 @@ def latest_bar(db: Session, symbol: str) -> MarketBar | None:
     return bars[-1] if bars else None
 
 
+def bar_on_date(db: Session, symbol: str, session_date) -> MarketBar | None:
+    instrument = get_instrument(db, symbol)
+    if instrument is None:
+        return None
+    return db.scalar(
+        select(MarketBar).where(
+            MarketBar.instrument_id == instrument.id,
+            MarketBar.timeframe == "1d",
+            MarketBar.session_date == session_date,
+        )
+    )
+
+
 def closes_for(db: Session, symbol: str) -> list[Decimal]:
     return [bar.close for bar in list_bars(db, symbol)]

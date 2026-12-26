@@ -133,6 +133,13 @@ export const api = {
     request<AllocationView>("/allocations", { method: "POST", body: JSON.stringify(body) }),
   participation: (sessionDate: string) =>
     request<ParticipationStatus>(`/participation/${sessionDate}`),
+  practiceSession: () => request<PracticeSession>("/practice/session"),
+  practiceStatus: (sessionDate: string) =>
+    request<PracticeStatus>(`/participation/${sessionDate}/practice`),
+  joinPractice: (sessionDate: string) =>
+    request<PracticeStatus>(`/participation/${sessionDate}/join`, { method: "POST" }),
+  practiceResult: (sessionDate: string) =>
+    request<PracticeStatus>(`/participation/${sessionDate}/result`),
   optIn: (sessionDate: string, body: { allocation_id: string; authorized_amount: string }) =>
     request<ParticipationView>(`/participation/${sessionDate}/opt-in`, {
       method: "POST",
@@ -281,6 +288,44 @@ export type ParticipationView = {
   opted_in: boolean;
   authorized_amount?: string;
   label: string;
+};
+
+export type PracticeSession = {
+  session_date: string;
+  symbol: string;
+  practice_amount: string;
+  label: string;
+  disclaimer: string;
+  live_trading_enabled: boolean;
+  environment: string;
+  market_data_label: string;
+};
+
+export type PracticeStatus = {
+  session_date: string;
+  symbol: string;
+  joined: boolean;
+  status: "not_joined" | "pending" | "settled" | "cancelled" | string;
+  authorized_amount: string | null;
+  practice_amount: string;
+  cash_usd: string;
+  allocation_id: string | null;
+  result: {
+    symbol: string;
+    quantity: string;
+    entry_price: string;
+    exit_price: string;
+    practice_pnl: string;
+    label: string;
+    market_data_label: string;
+  } | null;
+  label: string;
+  join_label: string;
+  environment: string;
+  live_trading_enabled: boolean;
+  pooled: boolean;
+  disclaimer: string;
+  strategy_name: string;
 };
 
 export type ParticipationStatus = {

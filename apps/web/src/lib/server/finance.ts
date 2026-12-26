@@ -234,6 +234,8 @@ export async function submitPaperOrder(
   symbol: string,
   side: string,
   quantity: Decimal,
+  fillPrice?: Decimal,
+  liquidityAssumption = "synthetic_last_close",
 ) {
   return withTransaction(async (q) => {
     const paper = await ensurePaperAccount(userId, q);
@@ -257,11 +259,19 @@ export async function submitPaperOrder(
       )[0];
       return orderView(existing[0], fill ?? null);
     }
-    const bar = await latestBar(cleaned, q);
-    if (!bar) {
-      throw new LedgerError("No synthetic mark is available for this symbol.");
+    let price: Decimal;
+    if (fillPrice) {
+      price = fillPrice;
+      if (price.lte(0)) {
+        throw new LedgerError("Fill price must be positive.");
+      }
+    } else {
+      const bar = await latestBar(cleaned, q);
+      if (!bar) {
+        throw new LedgerError("No synthetic mark is available for this symbol.");
+      }
+      price = new Decimal(bar.close);
     }
-    const price = new Decimal(bar.close);
     const notional = money(quantity.mul(price));
     const cash = await cashBalance(paper.id, q);
     const held = (await positionsFor(paper.id, q))[cleaned]?.quantity ?? new Decimal(0);
@@ -281,8 +291,8 @@ export async function submitPaperOrder(
     )[0];
     const fill = (
       await q<{ price: unknown; label: string }>(
-        "insert into paper_fills (paper_order_id, quantity, price) values ($1, $2, $3) returning price, label",
-        [order.id, quantity.toFixed(4), price.toFixed(6)],
+        "insert into paper_fills (paper_order_id, quantity, price, liquidity_assumption) values ($1, $2, $3, $4) returning price, label",
+        [order.id, quantity.toFixed(4), price.toFixed(6), liquidityAssumption],
       )
     )[0];
     if (normalizedSide === "buy") {

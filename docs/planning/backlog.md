@@ -2,7 +2,7 @@
 
 Priority is for the simulated company build. Live items stay listed so they are not forgotten, and they remain gated.
 
-Last updated: 2026-12-24, after the shared-repo collaboration merge, the phone and tablet layout merge, and the hosted tester API proposal.
+Last updated: 2026-12-25, after the approved tester practice join-and-result flow.
 
 ## Done in the current simulated build
 
@@ -15,6 +15,7 @@ Last updated: 2026-12-24, after the shared-repo collaboration merge, the phone a
 - Deterministic analysis and risk math; grounded local AI mock
 - Paper accounts, labeled simulated deposits and withdrawals, balanced ledger
 - Paper orders, portfolio, allocations, voluntary daily opt-in and cancel
+- Tester practice flow: stocks and trends first, one-tap simulated join, later own-account practice result
 - Paper reconciliation
 - Staff strategy review, paper performance, participation, risk, and audit views
 - Tester-ready customer web: login, register, dashboard, research, charts, daily opt-in, paper trading, account history, disclosures

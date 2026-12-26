@@ -192,6 +192,46 @@ export async function latestBar(symbol: string, q: QueryFn = query) {
   return bars.at(-1) ?? null;
 }
 
+export async function barOnDate(symbol: string, sessionDate: string, q: QueryFn = query) {
+  const instrument = await getInstrument(symbol, q);
+  if (!instrument) {
+    return null;
+  }
+  const row = (
+    await q<{
+      session_date: unknown;
+      open: unknown;
+      high: unknown;
+      low: unknown;
+      close: unknown;
+      volume: number;
+      source: string;
+      is_mock: boolean;
+      label: string;
+    }>(
+      `select session_date, open, high, low, close, volume, source, is_mock, label
+       from market_bars
+       where instrument_id = $1 and timeframe = '1d' and session_date = $2`,
+      [instrument.id, sessionDate],
+    )
+  )[0];
+  if (!row) {
+    return null;
+  }
+  return {
+    session_date: asDateOnly(row.session_date),
+    open: String(row.open),
+    high: String(row.high),
+    low: String(row.low),
+    close: String(row.close),
+    volume: Number(row.volume),
+    source: row.source,
+    is_mock: Boolean(row.is_mock),
+    label: row.label,
+    is_live_market_data: false,
+  };
+}
+
 export async function closesFor(symbol: string): Promise<Decimal[]> {
   return (await listBars(symbol)).map((bar) => new Decimal(bar.close));
 }

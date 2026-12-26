@@ -46,6 +46,10 @@ Live brokerage, deposit, withdrawal, and execution endpoints exist in the design
 | `GET /v1/strategies` | Eligible strategy library | Phase 4 |
 | `POST /v1/allocations` | Allocate simulated capital and risk limits | Phase 4 |
 | `POST /v1/participation/{date}/opt-in` | Voluntary daily opt-in | Phase 4 |
+| `GET /v1/practice/session` | Latest labeled sample practice session | Phase 4 |
+| `POST /v1/participation/{date}/join` | One-tap simulated practice join for that session | Phase 4 |
+| `GET /v1/participation/{date}/practice` | Own practice-join status; does not settle | Phase 4 |
+| `GET /v1/participation/{date}/result` | Own simulated practice result after returning later | Phase 4 |
 | `POST /v1/participation/{date}/cancel` | Cancel opt-in before cutoff | Phase 4 |
 | `POST /v1/paper/orders` | Manual paper order authorized by the customer | Phase 4 |
 | `GET /v1/portfolio` | Positions and P&L, labeled by environment | Phase 4 |

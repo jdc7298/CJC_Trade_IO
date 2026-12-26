@@ -2,7 +2,6 @@ import { getConfig, localSeedAccountsConfigured } from "./config";
 import { asIso, ensureSchema, query } from "./db";
 import {
   allocate,
-  cancelOptIn,
   createDraft,
   ensurePaperAccount,
   getUserByEmail,
@@ -27,6 +26,13 @@ import {
   transitionStrategy,
   type UserRow,
 } from "./finance";
+import {
+  cancelPracticeJoin,
+  joinPracticeTrade,
+  practiceSessionView,
+  practiceStatus,
+  settlePracticeResult,
+} from "./practice";
 import {
   ApiError,
   clearCookieHeader,
@@ -455,6 +461,18 @@ export async function handleApi(request: Request, pathParts: string[]): Promise<
       return json(await listAllocations(user.id));
     }
 
+    if (method === "GET" && path === "/practice/session") {
+      await requirePermission(request, "paper.read_self");
+      try {
+        return json(await practiceSessionView());
+      } catch (error) {
+        if (error instanceof LedgerError) {
+          throw new ApiError(400, error.message);
+        }
+        throw error;
+      }
+    }
+
     const participationMatch = path.match(/^\/participation\/([^/]+)$/);
     if (method === "GET" && participationMatch) {
       const user = await requirePermission(request, "paper.read_self");
@@ -465,6 +483,40 @@ export async function handleApi(request: Request, pathParts: string[]): Promise<
         label: "SIMULATED PARTICIPATION STATUS — not a live trading session",
         live_trading_enabled: false,
       });
+    }
+
+    const joinMatch = path.match(/^\/participation\/([^/]+)\/join$/);
+    if (method === "POST" && joinMatch) {
+      const user = await requirePermission(request, "paper.write_self");
+      try {
+        const view = await joinPracticeTrade(user.id, joinMatch[1]);
+        await recordAudit("practice.join", `Joined sample practice session ${joinMatch[1]}`, user.id);
+        return json(view);
+      } catch (error) {
+        if (error instanceof LedgerError) {
+          throw new ApiError(400, error.message);
+        }
+        throw error;
+      }
+    }
+
+    const practiceMatch = path.match(/^\/participation\/([^/]+)\/practice$/);
+    if (method === "GET" && practiceMatch) {
+      const user = await requirePermission(request, "paper.read_self");
+      return json(await practiceStatus(user.id, practiceMatch[1]));
+    }
+
+    const resultMatch = path.match(/^\/participation\/([^/]+)\/result$/);
+    if (method === "GET" && resultMatch) {
+      const user = await requirePermission(request, "paper.read_self");
+      try {
+        return json(await settlePracticeResult(user.id, resultMatch[1]));
+      } catch (error) {
+        if (error instanceof LedgerError) {
+          throw new ApiError(400, error.message);
+        }
+        throw error;
+      }
     }
 
     const optInMatch = path.match(/^\/participation\/([^/]+)\/opt-in$/);
@@ -493,7 +545,7 @@ export async function handleApi(request: Request, pathParts: string[]): Promise<
       const user = await requirePermission(request, "paper.write_self");
       const body = await readJson(request);
       try {
-        const day = await cancelOptIn(user.id, String(body.allocation_id ?? ""), cancelMatch[1]);
+        const day = await cancelPracticeJoin(user.id, String(body.allocation_id ?? ""), cancelMatch[1]);
         return json({
           id: day.id,
           session_date: String(day.session_date).slice(0, 10),

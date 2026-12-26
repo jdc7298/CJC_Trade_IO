@@ -20,8 +20,15 @@ from app.finance.ledger import (
     sync_simulated_snapshot,
 )
 from app.finance.portfolio import portfolio_view, submit_paper_order
+from app.finance.practice import (
+    cancel_practice_join,
+    join_practice_trade,
+    practice_session_view,
+    practice_status,
+    settle_practice_result,
+)
 from app.finance.reconcile import reconcile_paper_account
-from app.finance.strategies import allocate, cancel_opt_in, list_paper_strategies, list_participation, opt_in
+from app.finance.strategies import allocate, list_paper_strategies, list_participation, opt_in
 from app.models import StrategyAllocation, User
 
 router = APIRouter(tags=["paper"])
@@ -249,6 +256,21 @@ def list_allocations(
     ]
 
 
+@router.get("/practice/session")
+def practice_session(
+    db: Session = Depends(get_db),
+    user: User = Depends(require_permission("paper.read_self")),
+) -> dict:
+    del user
+    try:
+        view = practice_session_view(db)
+        db.commit()
+        return view
+    except LedgerError as exc:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @router.get("/participation/{session_date}")
 def participation_status(
     session_date: date,
@@ -262,6 +284,48 @@ def participation_status(
         "label": "SIMULATED PARTICIPATION STATUS — not a live trading session",
         "live_trading_enabled": False,
     }
+
+
+@router.post("/participation/{session_date}/join")
+def participation_join(
+    session_date: date,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_permission("paper.write_self")),
+) -> dict:
+    try:
+        view = join_practice_trade(db, user, session_date)
+        record_audit(db, "practice.join", f"Joined sample practice session {session_date.isoformat()}", user.id)
+        db.commit()
+        return view
+    except LedgerError as exc:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.get("/participation/{session_date}/practice")
+def participation_practice(
+    session_date: date,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_permission("paper.read_self")),
+) -> dict:
+    view = practice_status(db, user, session_date)
+    db.commit()
+    return view
+
+
+@router.get("/participation/{session_date}/result")
+def participation_result(
+    session_date: date,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_permission("paper.read_self")),
+) -> dict:
+    try:
+        view = settle_practice_result(db, user, session_date)
+        db.commit()
+        return view
+    except LedgerError as exc:
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @router.post("/participation/{session_date}/opt-in")
@@ -294,7 +358,7 @@ def participation_cancel(
     user: User = Depends(require_permission("paper.write_self")),
 ) -> dict:
     try:
-        day = cancel_opt_in(db, user, payload.allocation_id, session_date)
+        day = cancel_practice_join(db, user, payload.allocation_id, session_date)
         db.commit()
     except LedgerError as exc:
         db.rollback()

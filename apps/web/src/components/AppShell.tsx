@@ -6,10 +6,10 @@ import { ReactNode, useEffect, useState } from "react";
 import { api, UserPublic } from "@/lib/api";
 
 const CUSTOMER_LINKS = [
-  { href: "/dashboard", label: "Dashboard" },
+  { href: "/dashboard", label: "Stocks" },
   { href: "/research", label: "Research" },
   { href: "/charts", label: "Charts" },
-  { href: "/daily", label: "Daily" },
+  { href: "/daily", label: "Practice" },
   { href: "/paper", label: "Paper" },
   { href: "/education", label: "Education" },
   { href: "/account", label: "Account" },
