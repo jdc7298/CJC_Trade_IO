@@ -46,6 +46,7 @@ Allocation and daily opt-in authorize use of available funds. They are not a tra
 - In live mode, authorized amount cannot exceed broker buying power or cash rules and disclosed limits.
 - Unused authorization expires at the end of the session or on cancel.
 - Opt-in does not move funds to a pooled account.
+- A tester practice join uses only that customer's own simulated cash. The later practice result posts to that same paper account. There is no company main account.
 
 ## Withdrawal rules
 

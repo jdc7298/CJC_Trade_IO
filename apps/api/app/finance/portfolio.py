@@ -45,6 +45,8 @@ def submit_paper_order(
     symbol: str,
     side: str,
     quantity: Decimal,
+    fill_price: Decimal | None = None,
+    liquidity_assumption: str = "synthetic_last_close",
 ) -> dict:
     paper = ensure_paper_account(db, user)
     cleaned = validate_symbol(symbol)
@@ -64,10 +66,15 @@ def submit_paper_order(
         fill = db.scalar(select(PaperFill).where(PaperFill.paper_order_id == existing.id))
         return _order_view(existing, fill)
 
-    bar = latest_bar(db, cleaned)
-    if bar is None:
-        raise LedgerError("No synthetic mark is available for this symbol.")
-    price = Decimal(bar.close)
+    if fill_price is not None:
+        price = Decimal(fill_price)
+        if price <= 0:
+            raise LedgerError("Fill price must be positive.")
+    else:
+        bar = latest_bar(db, cleaned)
+        if bar is None:
+            raise LedgerError("No synthetic mark is available for this symbol.")
+        price = Decimal(bar.close)
     notional = (quantity * price).quantize(Decimal("0.01"))
     cash = cash_balance(db, paper)
     positions = _positions(db, paper.id)
@@ -89,7 +96,12 @@ def submit_paper_order(
     )
     db.add(order)
     db.flush()
-    fill = PaperFill(paper_order_id=order.id, quantity=quantity, price=price)
+    fill = PaperFill(
+        paper_order_id=order.id,
+        quantity=quantity,
+        price=price,
+        liquidity_assumption=liquidity_assumption,
+    )
     db.add(fill)
 
     if side == "buy":
